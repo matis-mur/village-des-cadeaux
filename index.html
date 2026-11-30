@@ -139,6 +139,20 @@
   footer{background:var(--night);color:#8ea3c4;text-align:center;padding:22px 16px;font-size:18px}
 
 
+  /* étiquettes des maisons (mode vertical) */
+  .labels{position:absolute;inset:0;pointer-events:none;display:none;transition:opacity 1s}
+  body.portrait .labels{display:block}
+  body.intro-on .labels{opacity:0}
+  .hlabel{position:absolute;pointer-events:auto;border:0;cursor:pointer;font-family:"Pixelify Sans",sans-serif;font-size:clamp(10px,3.1vw,13px);
+    background:rgba(255,248,232,.95);color:var(--ink);padding:3px 7px 2px;box-shadow:0 0 0 2px var(--ink),3px 3px 0 2px rgba(20,33,61,.25);
+    line-height:1.15;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis;text-align:left}
+  .hlabel.r{text-align:right}
+  .hlabel b{display:block;font-weight:600}
+  .hlabel span{font-family:"VT323",monospace;font-size:1.3em;color:var(--red);line-height:1}
+  .hlabel.fav{box-shadow:0 0 0 2px var(--red-2),0 0 0 4px #ffb0b7,3px 3px 0 4px rgba(200,50,60,.2)}
+  .street-hint{position:absolute;left:50%;transform:translateX(-50%);font-family:"Pixelify Sans",sans-serif;font-size:13px;color:var(--ink);
+    background:rgba(255,248,232,.9);padding:3px 9px;box-shadow:0 0 0 2px var(--ink);white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
+  @keyframes bob{50%{margin-top:5px}}
   /* ======================= TÉLÉPHONE ======================= */
   @media (max-width:760px){
     body{font-size:19px}
@@ -210,6 +224,12 @@
     .nav{position:sticky;bottom:0;background:var(--paper);padding:10px 0 4px;margin-top:6px}
     .btn{min-height:48px}
     .swipe-dots{display:flex}
+    /* rue verticale : pas de défilement horizontal, la page défile vers le bas */
+    body.portrait .bar{position:sticky;top:0;z-index:6}
+    body.portrait .scene-wrap{height:auto;overflow:visible}
+    body.portrait canvas#scene{width:100%;height:auto}
+    body.portrait .pan,body.portrait .swipe-hint,body.portrait .scroll-hint{display:none}
+    body.portrait .street-end{animation:none}
     footer{font-size:16px;padding:20px 14px calc(20px + env(safe-area-inset-bottom))}
     .eggcount{display:block;margin:6px 0 0}
     .toast{font-size:15px;white-space:normal;text-align:center;bottom:calc(16px + env(safe-area-inset-bottom))}
@@ -588,7 +608,11 @@ const bg = document.createElement("canvas"), bgCtx = bg.getContext("2d");
 let g = bgCtx;            // contexte de dessin courant (fond, calque d'une maison, sapin…)
 const treeLayer = document.createElement("canvas"), foreLayer = document.createElement("canvas");
 const TREE_BASE = 160;
-const H = 216; let W = 384;
+let H = 216, W = 384;
+/* Mode vertical (téléphone) : le village devient une rue qui descend */
+let PORTRAIT = false, lamps = [];
+const STREET_TOP = 206, P_FIRST = 268, P_STEP = 40, P_W = 200;
+const streetX = y => Math.round(P_W/2 + Math.sin((y - STREET_TOP) / 55) * 9);
 const tip = document.getElementById("tip");
 
 function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
@@ -654,24 +678,56 @@ let treeMask;
 
 function layout(){
   const aspect = innerWidth / Math.max(innerHeight, 1);
-  W = Math.max(360, Math.min(480, Math.round(H * aspect)));
+  PORTRAIT = innerWidth < 760 && aspect < .9;
+  document.body.classList.toggle("portrait", PORTRAIT);
+  const nH = Math.min(GIFTS.length, SLOT_PAIRS.length * 2);
+  if (PORTRAIT) { W = P_W; H = P_FIRST + (nH - 1) * P_STEP + 70; }
+  else { H = 216; W = Math.max(360, Math.min(480, Math.round(H * aspect))); }
   [cv, bg, treeLayer, foreLayer].forEach(c => { c.width = W; c.height = H; });
   const cx = Math.round(W/2), spread = Math.max(1, Math.min(1.3, (W/2 - 20) / 160));
   const order = GIFTS.map((g, i) => i).sort((a, b) => (GIFTS[b].fav ? 1 : 0) - (GIFTS[a].fav ? 1 : 0) || a - b);
   houses = order.slice(0, SLOT_PAIRS.length * 2).map((i, k) => {
-    const gift = GIFTS[i], s = SLOT_PAIRS[k >> 1], side = k % 2 ? 1 : -1, w = s.w;
+    const gift = GIFTS[i];
+    if (PORTRAIT) { // maisons en zigzag de part et d'autre de la rue
+      const w = 56, hh = 30, base = P_FIRST + k * P_STEP, x = k % 2 ? W - 8 - w : 8, rh = Math.round(w*0.42);
+      return { i, x, y:base - hh, w, h:hh, base, rh, top:base - hh - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, fav:!!gift.fav };
+    }
+    const s = SLOT_PAIRS[k >> 1], side = k % 2 ? 1 : -1, w = s.w;
     const x = Math.round(cx + side * s.dx * spread - w/2), rh = Math.round(w*0.42);
     return { i, x, y:s.base - s.h, w, h:s.h, base:s.base, rh, top:s.base - s.h - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, fav:!!gift.fav };
   });
   drawBackground();
   placeSigns();
-  [...houses].sort((a, b) => Math.abs(a.x + a.w/2 - W/2) - Math.abs(b.x + b.w/2 - W/2)).forEach((h, k) => h.lightOrder = k);
+  [...houses].sort((a, b) => PORTRAIT ? a.base - b.base : Math.abs(a.x + a.w/2 - W/2) - Math.abs(b.x + b.w/2 - W/2)).forEach((h, k) => h.lightOrder = k);
+  buildLabels();
   const r = rng(7);
-  flakes = Array.from({length: 140}, () => ({ x:r()*W, y:r()*H, s:r() < .18 ? 2 : 1, v:.12 + r()*.3, p:r()*6 }));
+  flakes = Array.from({length: Math.round(140 * H / 216)}, () => ({ x:r()*W, y:r()*H, s:r() < .18 ? 2 : 1, v:.12 + r()*.3, p:r()*6 }));
   walkers = [
     {t:0.0, sp:.0009, col:"#c8323c"}, {t:2.2, sp:-.0007, col:"#2f6fc0"},
     {t:3.9, sp:.0006, col:"#2f7a3f"}, {t:5.1, sp:-.0008, col:"#d99a2b"},
   ];
+  if (PORTRAIT) walkers.push({street:true, p:40, dir:1, lane:-5, col:"#8a4fbf"}, {street:true, p:260, dir:-1, lane:5, col:"#c8323c"}, {street:true, p:420, dir:1, lane:-4, col:"#2f6fc0"});
+}
+
+/* Noms et prix sous chaque maison (texte net, touchable) */
+function buildLabels(){
+  let box = document.getElementById("labels");
+  if (!box) { box = document.createElement("div"); box.id = "labels"; box.className = "labels"; document.getElementById("sceneWrap").appendChild(box); }
+  box.innerHTML = "";
+  if (!PORTRAIT) return;
+  const hint = document.createElement("div"); hint.className = "street-hint";
+  hint.style.top = (STREET_TOP + 14) / H * 100 + "%"; hint.textContent = "↓ Descends la rue";
+  box.appendChild(hint);
+  const end = document.createElement("div"); end.className = "street-hint street-end";
+  end.style.top = (H - 26) / H * 100 + "%"; end.textContent = "🎄 Fin de la rue · Joyeux Noël !";
+  box.appendChild(end);
+  houses.forEach(h => { const g = GIFTS[h.i], right = h.x > W/2, b = document.createElement("button");
+    b.className = "hlabel" + (right ? " r" : "") + (g.fav ? " fav" : "");
+    b.style.top = (h.base + 3) / H * 100 + "%";
+    if (right) b.style.right = (W - h.x - h.w) / W * 100 + "%"; else b.style.left = h.x / W * 100 + "%";
+    b.innerHTML = `<b>${g.fav ? "❤ " : ""}${houseName(g, h.i)}</b><span>${priceLabel(g)}</span>`;
+    b.onclick = () => { Sound.knock(); hover = h.i; setTimeout(() => { openGift(h.i); hover = -1; }, 280); };
+    box.appendChild(b); });
 }
 
 /* Enseignes : on teste les vrais pixels. L'enseigne pendue n'est gardée que si rien ne passe devant
@@ -733,7 +789,7 @@ function drawBackground(){
   for (let x = -4; x < W + 4; x += 7 + Math.floor(r()*6)) pine(x, 130 + r()*4, 18 + r()*12, "#24435f", "#1e3a54", "#9db6d4");
   // sol enneigé
   for (let y = 128; y < H; y++) px(g, 0, y, W, 1, y < 132 ? "#c3d3e8" : y < 140 ? "#d6e2f1" : "#e6eef9");
-  for (let i = 0; i < 260; i++) px(g, r()*W, 132 + r()*84, 1 + Math.floor(r()*3), 1, r() < .5 ? "#d2dff0" : "#f4f8fe");
+  for (let i = 0; i < 260 * H / 216; i++) px(g, r()*W, 132 + r()*(H - 132), 1 + Math.floor(r()*3), 1, r() < .5 ? "#d2dff0" : "#f4f8fe");
   // halo de lumière autour du sapin
   const ell = (ecx, ecy, rx, ry, col, dither) => { for (let y = -ry; y <= ry; y++) { const dx = Math.round(rx * Math.sqrt(1 - (y/ry)**2));
       if (!dither) px(g, ecx - dx, ecy + y, dx*2, 1, col);
@@ -741,8 +797,21 @@ function drawBackground(){
   ell(cx, 178, Math.round(W*.36), 26, "#f4e9cc", true);
   ell(cx, 178, Math.round(W*.32), 22, "#f6ecd2");
   ell(cx, 176, Math.round(W*.22), 15, "#fbf3df");
-  // chemin
-  for (let y = 0; y < 40; y++) { const hw = 10 + y*.9; for (let x = -hw; x < hw; x++) if ((x + y) % 3) px(g, cx + x, 176 + y, 1, 1, "#efe3c3"); }
+  // chemin (paysage) ou rue qui descend (vertical)
+  lamps = [];
+  if (!PORTRAIT) { for (let y = 0; y < 40; y++) { const hw = 10 + y*.9; for (let x = -hw; x < hw; x++) if ((x + y) % 3) px(g, cx + x, 176 + y, 1, 1, "#efe3c3"); } }
+  else {
+    for (let y = STREET_TOP - 12; y < H; y++) { const c = streetX(y), hw = 13 + Math.max(0, STREET_TOP + 14 - y) * 1.1;
+      for (let x = -hw; x <= hw; x++) { let col = (x * 3 + y * 7) % 11 === 0 ? "#ddd2b8" : "#ebe3cf";
+        if (Math.abs(Math.abs(x) - 5) < 1 && y % 3) col = "#d9cdb0";
+        px(g, c + x, y, 1, 1, col); }
+      px(g, c - hw - 1, y, 1, 1, "#ffffff"); px(g, c + hw + 1, y, 1, 1, "#ffffff"); px(g, c - hw - 2, y, 1, 1, "#cfdcee"); px(g, c + hw + 2, y, 1, 1, "#cfdcee"); }
+    for (let i = 0; i < 70; i++) { const y = STREET_TOP + r() * (H - STREET_TOP), c = streetX(y) + (r() - .5) * 18; px(g, c, y, 1, 1, "#cbbd9c"); px(g, c + 2, y + 1, 1, 1, "#cbbd9c"); }
+    // réverbères, en alternance de chaque côté
+    for (let y = P_FIRST + 22, k = 0; y < H - 30; y += 80, k++) { const x = streetX(y) + (k % 2 ? 19 : -19); lamps.push({x, y});
+      px(g, x, y - 17, 1, 17, "#2a2e36"); px(g, x - 1, y, 3, 1, "#2a2e36"); px(g, x - 1, y - 20, 3, 3, "#2a2e36"); px(g, x, y - 19, 1, 1, "#ffe9a0");
+      px(g, x - 2, y - 21, 5, 1, "#f4f8ff"); }
+  }
 
   // chaque maison et le sapin ont leur propre calque : on les empile par profondeur à chaque image
   chimneys = [];
@@ -757,7 +826,8 @@ function drawBackground(){
   const fpine = (x, by, h) => { for (let y = 0; y < h; y++) { const hw = Math.floor(y * .42) - (y % 5 === 0 ? 1 : 0);
       px(g, x - hw, by - h + y, hw*2 + 1, 1, y % 5 < 3 ? "#173349" : "#122a3d");
       if (y % 5 === 1 && hw > 1) { px(g, x - hw, by - h + y, Math.ceil(hw*.8), 1, "#e9f1fb"); px(g, x + 1, by - h + y, Math.floor(hw*.5), 1, "#c8d7ea"); } } };
-  fpine(4, H + 2, 50); fpine(W - 4, H + 2, 54);
+  if (PORTRAIT) { fpine(10, H + 2, 40); fpine(W - 8, H + 2, 44); fpine(-4, H - 18, 30); fpine(W + 2, H - 24, 30); }
+  else { fpine(4, H + 2, 50); fpine(W - 4, H + 2, 54); }
   g = bgCtx;
 }
 
@@ -867,7 +937,12 @@ function frame(now){
   items.push({y: TREE_BASE, draw: () => drawTreeLive(t, cx)});
   items.push({y: FIRE.y, draw: () => drawCampfire(t, cx)});
   items.push({y: Eggs.snowmanBase(), draw: () => Eggs.snowman(t)});
-  walkers.forEach(w => { w.t += w.sp * 16; w.x = cx + Math.cos(w.t) * W * .22; w.y = 181 + Math.sin(w.t) * 13;
+  if (PORTRAIT && L >= LIGHT.winFrom) lamps.forEach((lp, k) => { const fl = .2 + Math.sin(t*5 + k) * .03;
+    const gr = ctx.createRadialGradient(lp.x + .5, lp.y - 18, 1, lp.x + .5, lp.y - 10, 16);
+    gr.addColorStop(0, `rgba(255,220,140,${fl * 2})`); gr.addColorStop(1, "rgba(255,220,140,0)"); ctx.fillStyle = gr; ctx.fillRect(lp.x - 16, lp.y - 34, 33, 36); });
+  walkers.forEach(w => { if (w.street) { const span = H - STREET_TOP - 30, pos = ((w.p + t * 5 * w.dir) % span + span) % span;
+      w.y = STREET_TOP + 16 + pos; w.x = streetX(w.y) + w.lane; items.push({y: w.y, draw: () => drawWalker(w, t)}); return; }
+    w.t += w.sp * 16; w.x = cx + Math.cos(w.t) * W * .22; w.y = 181 + Math.sin(w.t) * 13;
     items.push({y: w.y, draw: () => drawWalker(w, t)}); });
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
   ctx.drawImage(foreLayer, 0, 0);
@@ -1055,8 +1130,8 @@ const Eggs = (() => {
   const api = { blizzard: false };
 
   const moonPos = () => [Math.round(W*.86), 26];
-  const snowPos = () => [Math.round(W/2 - W*.2), 211];
-  api.snowmanBase = () => 211;
+  const snowPos = () => PORTRAIT ? [W - 22, 214] : [Math.round(W/2 - W*.2), 211];
+  api.snowmanBase = () => snowPos()[1];
   api.catHouse = () => houses.find(h => h.base < 150 && h.x + h.w/2 > W/2) || houses[0];
   const catPos = h => { const hc = h.x + Math.floor(h.w/2), dx = -Math.round(h.w * .24), cx = hc + dx;
     return [cx, h.y - h.rh - 2 + Math.abs(dx) * (h.rh + 2) / (h.w/2 + 4)]; };
