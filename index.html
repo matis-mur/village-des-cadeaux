@@ -17,14 +17,18 @@
   html{scroll-behavior:smooth}
   body{background:var(--night);color:var(--snow);font-family:"VT323",monospace;font-size:22px;line-height:1.2;overflow-x:hidden}
   .hero{position:relative;width:100%;background:var(--night)}
+  .bar{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(10px,2.2vw,28px) clamp(12px,2.5vw,36px);pointer-events:none;z-index:2}
+  .bar .topright{pointer-events:auto}
+  .scene-box,.scene-wrap{position:relative}
+  .pan,.swipe-hint{display:none}
   canvas#scene{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;cursor:default;touch-action:manipulation}
   canvas#scene.pointer{cursor:pointer}
 
-  .title{position:absolute;top:clamp(10px,2.2vw,28px);left:clamp(12px,2.5vw,36px);pointer-events:none}
+  .title{pointer-events:none}
   .title h1{font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(18px,3.4vw,48px);line-height:1;color:#fff;
     text-shadow:3px 3px 0 var(--red-2),6px 6px 0 rgba(0,0,0,.35)}
   .title p{margin-top:.35em;font-size:clamp(15px,1.6vw,24px);color:#dbe7f7;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
-  .topright{position:absolute;top:clamp(10px,2.2vw,28px);right:clamp(12px,2.5vw,36px);display:flex;flex-direction:column;align-items:flex-end;gap:clamp(10px,1.4vw,18px)}
+  .topright{display:flex;flex-direction:column;align-items:flex-end;gap:clamp(10px,1.4vw,18px)}
   .music{font-family:"Pixelify Sans",sans-serif;font-size:clamp(12px,1.25vw,18px);background:var(--paper);color:var(--ink);border:0;cursor:pointer;
     padding:.3em .6em;box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px rgba(0,0,0,.3)}
   .music:hover{background:var(--gold)}
@@ -134,14 +138,88 @@
   @keyframes bub{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-10px}}
   footer{background:var(--night);color:#8ea3c4;text-align:center;padding:22px 16px;font-size:18px}
 
-  @media (max-width:860px){
+
+  /* ======================= TÉLÉPHONE ======================= */
+  @media (max-width:760px){
+    body{font-size:19px}
+    /* barre du haut */
+    .bar{position:relative;inset:auto;align-items:center;padding:12px 14px 10px;padding-top:max(12px, env(safe-area-inset-top));
+      background:linear-gradient(#060b1a,#0a1226);box-shadow:0 3px 0 #04070f}
+    .title h1{font-size:clamp(16px,5.4vw,21px);white-space:nowrap;text-shadow:2px 2px 0 var(--red-2)}
+    .title p{display:none}
+    .topright{flex-direction:row;align-items:center;gap:8px;flex:none}
+    .bar{gap:8px}
+    .countdown{font-size:13px;white-space:nowrap;padding:.3em .55em;box-shadow:0 0 0 2px var(--red-2),0 0 0 4px #fff}
+    .music{font-size:0;width:38px;height:34px;padding:0}
+    .music::before{content:"♪";font-size:20px}
+    .music[aria-pressed="true"]::after{width:5px;height:5px;margin-left:3px;vertical-align:top}
+    /* le village : zoomé, on glisse pour l'explorer */
+    .scene-wrap{height:clamp(300px, 56svh, 470px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:#0a1226}
+    .scene-wrap::-webkit-scrollbar{display:none}
+    canvas#scene{height:100%;width:auto;max-width:none}
+    .pan{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;
+      transform:translateY(-50%);width:28px;height:48px;border:0;z-index:3;font-size:16px;color:#fff;background:rgba(6,11,26,.45);
+      box-shadow:0 0 0 2px rgba(255,255,255,.25);transition:opacity .3s}
+    .pan-l{left:6px} .pan-r{right:6px}
+    .pan[hidden]{display:flex;opacity:0;pointer-events:none}
+    .swipe-hint{display:block;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;
+      font-family:"Pixelify Sans",sans-serif;font-size:14px;color:var(--ink);background:rgba(255,248,232,.92);padding:6px 12px;white-space:nowrap;
+      box-shadow:0 0 0 2px var(--ink);animation:nudge 1.6s ease-in-out infinite;transition:opacity .4s;pointer-events:none}
+    .swipe-hint.gone{opacity:0}
+    @keyframes nudge{0%,100%{margin-left:-8px}50%{margin-left:8px}}
+    .scroll-hint{position:static;transform:none;display:block;text-align:center;margin:0;padding:14px 16px;font-family:"Pixelify Sans",sans-serif;
+      font-size:17px;background:var(--gold);box-shadow:none;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+    .scroll-hint{font-size:0}
+    .scroll-hint::before{content:"🎁 Voir toute la liste ↓";font-size:17px}
+    .tip{display:none}
+    /* liste : lignes compactes */
+    .list{padding:30px 14px 50px}
+    .list .sub{margin-bottom:18px;font-size:18px}
+    .grid{grid-template-columns:1fr;gap:16px}
+    .sec-title{margin:14px 0 0}
+    .sec-title h3{font-size:22px}
+    .sec-title p{font-size:17px}
+    .card{flex-direction:row;align-items:stretch;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px rgba(20,33,61,.18)}
+    .card.fav{box-shadow:0 0 0 3px var(--red-2),0 0 0 6px #ffb0b7,5px 5px 0 6px rgba(200,50,60,.18)}
+    .card:hover,.card.fav:hover{transform:none}
+    .card:active{transform:translate(2px,2px)}
+    .card .ph{width:104px;flex:none;aspect-ratio:1;border-bottom:0;border-right:3px solid var(--ink);align-self:center}
+    .card .bd{padding:9px 12px 10px;display:flex;flex-direction:column;min-width:0;flex:1}
+    .card .num{font-size:12px;margin:0 0 5px;align-self:flex-start}
+    .card .shop{font-size:14px}
+    .card .nm{font-size:16px;margin:.1em 0 .25em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .card .pr{font-size:21px;margin-top:auto}
+    .card::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:28px;color:#b9a68c}
+    .ribbon{top:-10px;left:8px;font-size:12px;padding:2px 7px}
+    /* fiche : panneau qui monte du bas */
+    dialog{max-width:100%;width:100%;margin:auto 0 0 0;max-height:94svh}
+    dialog[open] .box{animation:sheet .28s cubic-bezier(.2,.8,.3,1)}
+    @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+    .box{margin:0;grid-template-columns:minmax(0,1fr);max-height:94svh;overflow-y:auto;box-shadow:0 -4px 0 var(--ink),0 -10px 0 var(--gold);
+      padding-bottom:env(safe-area-inset-bottom)}
+    .box::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;background:#c9bba5;z-index:2}
+    .box .ph{border-right:0;border-bottom:3px solid var(--ink);aspect-ratio:auto;height:36svh;touch-action:pan-y}
+    .box .info{padding:16px 16px 14px;gap:8px}
+    .box h3{font-size:22px}
+    .box .desc{font-size:18px}
+    .box .price{font-size:32px}
+    .box .house,.box .favb{font-size:13px}
+    .box .alt{font-size:16px}
+    .close{top:12px;right:12px;width:38px;height:38px}
+    .nav{position:sticky;bottom:0;background:var(--paper);padding:10px 0 4px;margin-top:6px}
+    .btn{min-height:48px}
+    .swipe-dots{display:flex}
+    footer{font-size:16px;padding:20px 14px calc(20px + env(safe-area-inset-bottom))}
+    .eggcount{display:block;margin:6px 0 0}
+    .toast{font-size:15px;white-space:normal;text-align:center;bottom:calc(16px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:860px) and (min-width:761px){
     .box{grid-template-columns:minmax(0,1fr);margin:14px}
     .box .ph{border-right:0;border-bottom:4px solid var(--ink);aspect-ratio:auto;height:min(42vh,320px)}
     .box .info{padding:18px 16px}
     .box .price{font-size:34px}
-    .countdown{display:none}
     .title p{display:none}
-    .scroll-hint{display:none}
   }
 </style>
 </head>
@@ -157,14 +235,23 @@
 </div>
 
 <section class="hero" id="hero">
-  <canvas id="scene" aria-label="Village de Noël : chaque maison cache un cadeau"></canvas>
-  <div class="title">
-    <h1>Le Village des Cadeaux</h1>
-    <p>Frappe à une maison pour découvrir le cadeau qui s'y cache</p>
-  </div>
-  <div class="topright">
-    <div class="countdown" id="countdown"></div>
-    <button class="music" id="music" aria-pressed="false">♪ Musique : off</button>
+  <header class="bar">
+    <div class="title">
+      <h1>Le Village des Cadeaux</h1>
+      <p>Frappe à une maison pour découvrir le cadeau qui s'y cache</p>
+    </div>
+    <div class="topright">
+      <div class="countdown" id="countdown"></div>
+      <button class="music" id="music" aria-pressed="false">♪ Musique : off</button>
+    </div>
+  </header>
+  <div class="scene-box">
+    <div class="scene-wrap" id="sceneWrap">
+      <canvas id="scene" aria-label="Village de Noël : chaque maison cache un cadeau"></canvas>
+    </div>
+    <button class="pan pan-l" id="panL" aria-label="Aller à gauche">◀</button>
+    <button class="pan pan-r" id="panR" aria-label="Aller à droite">▶</button>
+    <div class="swipe-hint" id="swipeHint">👆 Glisse pour explorer · touche une maison</div>
   </div>
   <div class="tip" id="tip"></div>
   <a class="scroll-hint" href="#liste">▼ voir toute la liste ▼</a>
@@ -172,7 +259,7 @@
 
 <section class="list" id="liste">
   <h2>🎁 Toute la liste</h2>
-  <p class="sub">Clique sur une carte pour voir le détail et le lien</p>
+  <p class="sub">Touche un cadeau pour voir le détail et le lien</p>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -482,6 +569,13 @@ document.getElementById("prev").onclick = () => { Sound.blip(false); openGift(cu
 document.getElementById("next").onclick = () => { Sound.blip(true); openGift(current+1); };
 modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
 modal.addEventListener("close", () => Sound.close());
+(() => { let sx = 0, sy = 0, st = 0;
+  const box = modal.querySelector(".box");
+  box.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = box.scrollTop; }, {passive: true});
+  box.addEventListener("touchend", e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) { Sound.blip(dx < 0); openGift(current + (dx < 0 ? 1 : -1)); }
+    else if (dy > 90 && st <= 0 && Math.abs(dy) > Math.abs(dx) * 1.4) modal.close(); }, {passive: true});
+})();
 document.addEventListener("keydown", e => {
   if (!modal.open) return;
   if (e.key === "ArrowRight") { Sound.blip(true); openGift(current+1); }
@@ -910,6 +1004,7 @@ function hitTest(e){
 }
 const logical = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
 cv.addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return;
   if (Eggs.hit(...logical(e))) { hover = -1; tip.classList.remove("show"); cv.classList.add("pointer"); return; }
   const { h, rect } = hitTest(e);
   if (h && h.i !== hover) Sound.tick();
@@ -917,13 +1012,14 @@ cv.addEventListener("pointermove", e => {
   cv.classList.toggle("pointer", !!h);
   if (h) { const g2 = GIFTS[h.i];
     tip.innerHTML = `${g2.fav ? "❤ " : ""}${houseName(g2, h.i)} · <b>${priceLabel(g2)}</b>`;
-    tip.style.left = (h.x + h.w/2) / W * rect.width + "px";
-    tip.style.top = (h.top - 16) / H * rect.height + "px";
+    const hr = document.getElementById("hero").getBoundingClientRect();
+    tip.style.left = rect.left - hr.left + (h.x + h.w/2) / W * rect.width + "px";
+    tip.style.top = rect.top - hr.top + (h.top - 16) / H * rect.height + "px";
     tip.classList.add("show"); }
   else tip.classList.remove("show");
 });
 cv.addEventListener("pointerleave", () => { hover = -1; tip.classList.remove("show"); });
-cv.addEventListener("click", e => { if (Eggs.click(...logical(e))) return; const { h } = hitTest(e); if (h) { Sound.knock(); setTimeout(() => openGift(h.i), 280); } });
+cv.addEventListener("click", e => { if (Eggs.click(...logical(e))) return; const { h } = hitTest(e); if (h) { Sound.knock(); hover = h.i; setTimeout(() => { openGift(h.i); if (e.pointerType !== "mouse") hover = -1; }, 280); } });
 
 
 /* ================= EASTER EGGS (9 secrets) ================= */
@@ -946,7 +1042,8 @@ const Eggs = (() => {
   }
   function bubble(x, y, text){
     const r = cv.getBoundingClientRect(), b = document.createElement("div"); b.className = "bubble"; b.textContent = text;
-    b.style.left = x / W * r.width + "px"; b.style.top = y / H * r.height + "px"; hero.appendChild(b); setTimeout(() => b.remove(), 1700);
+    const hr = hero.getBoundingClientRect();
+    b.style.left = r.left - hr.left + x / W * r.width + "px"; b.style.top = r.top - hr.top + y / H * r.height + "px"; hero.appendChild(b); setTimeout(() => b.remove(), 1700);
   }
 
   // ---- état
@@ -1076,8 +1173,20 @@ const Eggs = (() => {
   return api;
 })();
 
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+/* ================= TÉLÉPHONE : on glisse dans le village ================= */
+const wrap = document.getElementById("sceneWrap"), panL = document.getElementById("panL"), panR = document.getElementById("panR"), swipeHint = document.getElementById("swipeHint");
+const isPannable = () => wrap.scrollWidth > wrap.clientWidth + 4;
+let autoScroll = false;
+function centerScene(){ if (!isPannable()) return; autoScroll = true; wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2; updatePan(); setTimeout(() => autoScroll = false, 80); }
+function updatePan(){ const max = wrap.scrollWidth - wrap.clientWidth;
+  panL.hidden = !isPannable() || wrap.scrollLeft < 8; panR.hidden = !isPannable() || wrap.scrollLeft > max - 8; }
+wrap.addEventListener("scroll", () => { updatePan(); if (!autoScroll) swipeHint.classList.add("gone"); }, {passive: true});
+panL.onclick = () => wrap.scrollBy({left: -wrap.clientWidth * .6, behavior: "smooth"});
+panR.onclick = () => wrap.scrollBy({left: wrap.clientWidth * .6, behavior: "smooth"});
+
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { layout(); centerScene(); }, 120); });
 layout();
+requestAnimationFrame(centerScene);
 requestAnimationFrame(frame);
 
 /* ================= INTRO : le traîneau ================= */
@@ -1091,8 +1200,11 @@ requestAnimationFrame(frame);
   el.hidden = false; document.body.classList.add("intro-on");
   lightStart = Infinity; houses.forEach(h => h.dinged = false);
 
-  const IH = 180; let IW = 320;
-  const size = () => { IW = Math.max(200, Math.min(400, Math.round(IH * innerWidth / innerHeight))); cv.width = IW; cv.height = IH; };
+  let IH = 180, IW = 320;
+  // proportions réelles de l'écran (sinon le dessin est étiré sur téléphone)
+  const size = () => { const a = innerWidth / innerHeight;
+    if (a < 1.1) { IW = 156; IH = Math.round(156 / a); } else { IH = 180; IW = Math.min(400, Math.round(180 * a)); }
+    cv.width = IW; cv.height = IH; };
   size(); addEventListener("resize", size);
   const P = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
 
