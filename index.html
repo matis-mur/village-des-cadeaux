@@ -206,23 +206,21 @@
     .card .pr{font-size:21px;margin-top:auto}
     .card::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:28px;color:#b9a68c}
     .ribbon{top:-10px;left:8px;font-size:12px;padding:2px 7px}
-    /* fiche : panneau qui monte du bas */
-    dialog{max-width:100%;width:100%;margin:auto 0 0 0;max-height:94svh}
-    dialog[open] .box{animation:sheet .28s cubic-bezier(.2,.8,.3,1)}
-    @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
-    .box{margin:0;grid-template-columns:minmax(0,1fr);max-height:94svh;overflow-y:auto;box-shadow:0 -4px 0 var(--ink),0 -10px 0 var(--gold);
-      padding-bottom:env(safe-area-inset-bottom)}
-    .box::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:44px;height:5px;background:#c9bba5;z-index:2}
-    .box .ph{border-right:0;border-bottom:3px solid var(--ink);aspect-ratio:auto;height:36svh;touch-action:pan-y}
-    .box .info{padding:16px 16px 14px;gap:8px}
-    .box h3{font-size:22px}
-    .box .desc{font-size:18px}
-    .box .price{font-size:32px}
+    /* fiche : petit pop-up centré */
+    dialog{width:min(88vw,380px);max-width:none;margin:auto;max-height:82svh}
+    .box{margin:10px;grid-template-columns:minmax(0,1fr);max-height:calc(82svh - 20px);overflow-y:auto;
+      box-shadow:0 0 0 3px var(--ink),0 0 0 7px var(--gold),0 0 0 10px var(--ink),8px 8px 0 10px rgba(0,0,0,.35)}
+    .box .ph{border-right:0;border-bottom:3px solid var(--ink);aspect-ratio:auto;height:min(26svh,210px);touch-action:pan-y}
+    .box .info{padding:12px 14px 10px;gap:6px}
+    .box h3{font-size:19px}
+    .box .desc{font-size:16px;line-height:1.15}
+    .box .note{font-size:14px}
+    .box .price{font-size:28px}
     .box .house,.box .favb{font-size:13px}
     .box .alt{font-size:16px}
-    .close{top:12px;right:12px;width:38px;height:38px}
-    .nav{position:sticky;bottom:0;background:var(--paper);padding:10px 0 4px;margin-top:6px}
-    .btn{min-height:48px}
+    .close{top:-4px;right:-4px;width:36px;height:36px}
+    .nav{position:sticky;bottom:0;background:var(--paper);padding:8px 0 2px;margin-top:4px;gap:10px}
+    .btn{min-height:44px;font-size:17px;padding:8px 12px}
     .swipe-dots{display:flex}
     /* rue verticale : pas de défilement horizontal, la page défile vers le bas */
     body.portrait .bar{position:sticky;top:0;z-index:6}
@@ -283,8 +281,7 @@
   <div class="grid" id="grid"></div>
 </section>
 
-<footer>Fait avec des pixels et beaucoup de neige <button class="flake" id="flake" aria-label="Neige">❄</button><span class="eggcount" id="eggcount"></span></footer>
-<div class="toast" id="toast"></div>
+<footer>Fait avec des pixels et beaucoup de neige <button class="flake" id="flake" aria-label="Neige">❄</button></footer>
 
 <dialog id="modal">
   <div class="box">
@@ -327,19 +324,9 @@ const GIFTS = [
     desc:"Bois de santal et daim, l'adresse de la maison YSL.",
     note:"Prix indicatif (125 ml), à vérifier sur le site YSL.",
     fav:true, house:"L'Hôtel Particulier", img:"img/universite.jpg", url:"https://www.yslbeauty.fr/parfums/le-vestiaire-des-parfums/24-rue-de-l-universite/WW-51385YSL.html", icon:"perfumeAmber" },
-  { name:"Lampe de table rechargeable – Argenté", shop:"H&M Home", price:30, was:49.99,
-    desc:"Abat-jour bombé en métal, 3 intensités, intérieur comme extérieur. Jusqu'à 17 h d'autonomie.",
-    house:"La Maison des Lueurs", img:"img/lampe-hm.jpg", url:"https://www2.hm.com/fr_fr/productpage.1316180004.html", icon:"lamp" },
-  { name:"Déshumidificateur Comfee' Aqua Dry 10", shop:"Amazon", price:139.99,
-    desc:"Compact, jusqu'à 10 L/jour, mode nuit, minuterie 24 h, réservoir 2,5 L.",
-    house:"La Cabane Anti-Buée", img:"img/deshumidificateur.jpg", url:"https://www.amazon.fr/dp/B0D9Q47D87", icon:"dehum" },
   { name:"Sac détail liens – Noir", shop:"Zara", price:59.95,
     desc:"Grand sac à main zippé, liens sur les côtés, anse épaule amovible.",
     house:"La Maroquinerie", img:"img/sac-zara.jpg", url:"https://www.zara.com/fr/fr/sac-detail-lanieres-p13101920.html?v1=605305724", icon:"bag" },
-  { name:"AirPods Pro (2ᵉ génération) – boîtier MagSafe USB‑C", shop:"Fnac", price:179.99, was:229.99,
-    desc:"Réduction de bruit active, audio spatial, boîtier MagSafe USB‑C.",
-    note:"Affiché en rupture de stock sur Fnac au 30/11 : à surveiller.",
-    house:"Le Kiosque à Musique", img:"img/airpods.jpg", url:"https://www.fnac.com/Apple-AirPods-Pro-2eme-generation-Blanc-avec-boitier-de-charge-MagSafe-USB-C-Ecouteurs-sans-fil/a18241020/w-4", icon:"airpods" },
   { idea:true, name:"Un appareil photo argentique", shop:"Idée cadeau",
     desc:"Un compact argentique de qualité, au look rétro, pour faire de belles photos sur pellicule.",
     note:"Pas de modèle imposé : à vous de choisir !",
@@ -348,17 +335,14 @@ const GIFTS = [
     desc:"Un drone compact et léger, avec une bonne caméra, pour filmer les balades et les voyages.",
     note:"Pas de modèle imposé : à vous de choisir !",
     house:"La Tour de Contrôle", art:"drone", icon:"drone" },
-  { name:"Housse en cuir pour MacBook Air 13,6\" – Noir", shop:"Woolnut · Amazon", price:87.20,
-    desc:"Cuir scandinave pleine fleur, intérieur en feutre de laine naturelle.",
-    house:"La Sellerie", img:"img/housse-mac-woolnut.jpg", url:"https://www.amazon.fr/dp/B077H3KQNN", icon:"sleeve" },
-  { name:"Rétroéclairage TV Govee TV Backlight 3 Lite (40–50\")", shop:"Govee · Amazon", price:49.99, was:69.99,
-    desc:"Ruban LED avec caméra qui reproduit les couleurs de l'écran derrière la TV.",
-    note:"Version 40–50\", adaptée à ma TV Hisense 40\".",
-    house:"Le Petit Cinéma", img:"img/tv-govee-lite-40.jpg", url:"https://www.amazon.fr/dp/B0D6GCWMXH", icon:"tvlight" },
-  { name:"Coffret 4 montres avec tiroir vide-poches", shop:"Rothwell · Amazon", price:119.65,
-    desc:"Bois laqué noir mat, couvercle vitré, tiroir vide-poches sous les montres.",
-    alt:{name:"Glenor Co – 6 montres, plateau + tiroir", price:122.40, url:"https://www.amazon.fr/dp/B0BFC112LS"},
-    house:"Le Coffre aux Trésors", img:"img/coffret-montres.jpg", url:"https://www.amazon.fr/dp/B0G15K529X", icon:"watchbox" },
+  { name:"Housse Inateck 360° pour MacBook Air 13\"", shop:"Inateck · Amazon", price:15.43, approx:true,
+    desc:"Housse simple et rembourrée, protection des coins à 360°, avec une petite pochette pour le chargeur.",
+    note:"Prix relevé le 30/11, à vérifier. Choisir la couleur noire sur la page.",
+    house:"La Sellerie", art:"sleeve", url:"https://www.amazon.fr/dp/B0DSNXWNKY", icon:"sleeve" },
+  { name:"Coffret 4 montres – simili cuir noir, couvercle vitré", shop:"Amazon", price:20.01, approx:true,
+    desc:"Boîte de rangement noire pour 4 montres, coussins amovibles et couvercle en verre.",
+    note:"Prix vu dans les résultats Amazon, à vérifier sur la page.",
+    house:"Le Coffre aux Trésors", art:"watchbox", url:"https://www.amazon.fr/dp/B075L97H3D", icon:"watchbox" },
 ];
 
 const houseName = (g, i) => g.house || `Maison ${i + 1}`;
@@ -538,6 +522,39 @@ function drawArt(kind, cv){
     R(50, 46, 8, 10, "#1a1a1a"); R(51, 47, 6, 8, "#f2c230"); R(51, 47, 6, 2, "#2a2a2a"); R(52, 50, 4, 2, "#c8323c"); R(51, 53, 1, 2, "#d9a520");
   }
 
+  if (kind === "watchbox") {
+    for (let x = -24; x <= 24; x++) { const h = Math.round(2.2 * Math.sqrt(1 - (x/25)**2)); R(32 + x, 54 - h, 1, h*2, "rgba(40,50,70,.18)"); }
+    // couvercle vitré ouvert (en arrière)
+    R(8, 8, 48, 16, "#1a1a1e"); R(10, 10, 44, 12, "#9fc1ea"); R(10, 10, 44, 12, "rgba(255,255,255,.25)");
+    for (let k = 0; k < 8; k++) R(14 + k, 11 + k % 4, 1, 1, "#e9f2fb"); R(40, 12, 6, 1, "#e9f2fb");
+    // boîte
+    R(6, 24, 52, 28, "#141416"); R(7, 25, 50, 26, "#2a2a2e"); R(7, 25, 50, 2, "#45464c"); R(7, 49, 50, 2, "#1b1b1e");
+    for (let x = 8; x < 56; x += 3) R(x, 50, 1, 1, "#55565c");
+    R(9, 28, 46, 18, "#d8cdb8");
+    // 4 coussins avec une montre chacun
+    [10, 21, 32, 43].forEach((x, k) => { R(x, 29, 10, 16, "#ece3d2"); R(x, 29, 10, 1, "#f6f0e4");
+      R(x + 3, 30, 4, 14, "#2a2a2e"); const c = ["#e8b04a","#c9d2de","#e8b04a","#c9d2de"][k];
+      R(x + 1, 34, 8, 6, "#1a1a1a"); R(x + 2, 35, 6, 4, c); R(x + 3, 36, 4, 2, "#fffbe8"); R(x + 5, 36, 1, 1, "#1a1a1a"); });
+    // fermoir
+    R(29, 50, 6, 3, "#c9d2de"); R(30, 51, 4, 1, "#8a94a3");
+  }
+  if (kind === "sleeve") {
+    for (let x = -22; x <= 22; x++) { const h = Math.round(2.2 * Math.sqrt(1 - (x/23)**2)); R(32 + x, 53 - h, 1, h*2, "rgba(40,50,70,.18)"); }
+    // housse (avec le MacBook qui dépasse un peu)
+    R(14, 13, 36, 4, "#c9ced6"); R(15, 12, 34, 1, "#e6e9ee"); R(30, 14, 4, 1, "#9aa1ab");
+    R(9, 16, 46, 36, "#1a1a1e"); R(10, 17, 44, 34, "#34363d");
+    for (let y = 18; y < 50; y++) for (let x = 11; x < 53; x++) if ((x*5 + y*3) % 9 === 0) R(x, y, 1, 1, "#3e4048");
+    R(10, 17, 44, 2, "#4a4d56"); R(10, 49, 44, 2, "#26272c");
+    // fermeture éclair tout autour
+    for (let x = 12; x < 52; x += 2) { R(x, 19, 1, 1, "#9aa1ab"); R(x, 48, 1, 1, "#9aa1ab"); }
+    for (let y = 21; y < 47; y += 2) { R(11, y, 1, 1, "#9aa1ab"); R(52, y, 1, 1, "#9aa1ab"); }
+    R(50, 17, 3, 4, "#c9ced6"); R(51, 21, 1, 3, "#c9ced6");
+    // coins renforcés
+    [[10,17],[50,17],[10,47],[50,47]].forEach(([x, y]) => R(x, y, 4, 4, "#26272c"));
+    // pochette accessoires
+    R(16, 33, 18, 13, "#1a1a1e"); R(17, 34, 16, 11, "#2a2c32"); R(17, 34, 16, 1, "#4a4d56"); for (let x = 18; x < 32; x += 2) R(x, 36, 1, 1, "#7d8796");
+    R(22, 40, 6, 1, "#ffd24a");
+  }
   if (kind === "drone") {
     // ombre
     for (let x = -20; x <= 20; x++) { const h = Math.round(2 * Math.sqrt(1 - (x/21)**2)); R(32 + x, 56 - h, 1, h*2, "rgba(40,50,70,.16)"); }
@@ -1103,18 +1120,8 @@ const Eggs = (() => {
     snowman:"Le bonhomme de neige frileux", cat:"Le chat du toit", sleigh:"Le traîneau attrapé", konami:"Le code secret", blizzard:"La tempête de neige" };
   const TOTAL = Object.keys(LIST).length;
   let found = []; try { found = JSON.parse(localStorage.getItem("eggs") || "[]"); } catch (e) {}
-  const countEl = document.getElementById("eggcount"), toastEl = document.getElementById("toast"), hero = document.getElementById("hero");
-  const showCount = () => countEl.textContent = `· 🥚 ${found.length}/${TOTAL} secrets trouvés`;
-  showCount();
-  let toastT;
-  function discover(key){
-    if (found.includes(key)) return;
-    found.push(key); try { localStorage.setItem("eggs", JSON.stringify(found)); } catch (e) {}
-    showCount(); setTimeout(() => Sound.found(), 350);
-    toastEl.textContent = found.length === TOTAL ? `🏆 Tous les secrets trouvés ! Joyeux Noël !` : `🥚 Secret trouvé : ${LIST[key]} (${found.length}/${TOTAL})`;
-    toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2800);
-    if (found.length === TOTAL) { fireworks(4); }
-  }
+  const hero = document.getElementById("hero");
+  function discover(){}   // les secrets restent cachés : pas de compteur ni de message
   function bubble(x, y, text){
     const r = cv.getBoundingClientRect(), b = document.createElement("div"); b.className = "bubble"; b.textContent = text;
     const hr = hero.getBoundingClientRect();
