@@ -335,18 +335,13 @@ const GIFTS = [
     desc:"Un drone compact et léger, avec une bonne caméra, pour filmer les balades et les voyages.",
     note:"Pas de modèle imposé : à vous de choisir !",
     house:"La Tour de Contrôle", art:"drone", icon:"drone" },
-  { name:"Housse Inateck 360° pour MacBook Air 13\"", shop:"Inateck · Amazon", price:15.43, approx:true,
-    desc:"Housse simple et rembourrée, protection des coins à 360°, avec une petite pochette pour le chargeur.",
-    note:"Prix relevé le 30/11, à vérifier. Choisir la couleur noire sur la page.",
-    house:"La Sellerie", art:"sleeve", url:"https://www.amazon.fr/dp/B0DSNXWNKY", icon:"sleeve" },
-  { name:"Coffret 4 montres – simili cuir noir, couvercle vitré", shop:"Amazon", price:20.01, approx:true,
-    desc:"Boîte de rangement noire pour 4 montres, coussins amovibles et couvercle en verre.",
-    note:"Prix vu dans les résultats Amazon, à vérifier sur la page.",
-    house:"Le Coffre aux Trésors", art:"watchbox", url:"https://www.amazon.fr/dp/B075L97H3D", icon:"watchbox" },
+  { name:"Coffret à montres", shop:"Amazon", price:null,
+    desc:"La boîte à montres que j'ai choisie : tous les détails sont sur la page Amazon.",
+    house:"Le Coffre aux Trésors", art:"watchbox", url:"https://www.amazon.fr/dp/B0G1Y8YB3R?th=1", icon:"watchbox" },
 ];
 
 const houseName = (g, i) => g.house || `Maison ${i + 1}`;
-const priceLabel = g => g.idea ? "💡 Idée" : (g.approx ? "≈ " : "") + fmt(g.price);
+const priceLabel = g => g.idea ? "💡 Idée" : g.price == null ? "Prix sur Amazon" : (g.approx ? "≈ " : "") + fmt(g.price);
 const fmt = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR",minimumFractionDigits:n%1?2:0});
 
 /* ================= COMPTE À REBOURS ================= */
