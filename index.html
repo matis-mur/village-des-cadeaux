@@ -53,13 +53,8 @@
   .list h2{font-family:"Pixelify Sans",sans-serif;font-size:clamp(26px,4vw,40px);text-align:center;color:var(--night)}
   .list .sub{text-align:center;color:#4d5f7a;margin:.3em 0 32px}
   .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
-  .sec-title{grid-column:1/-1;margin:18px 0 -6px}
-  .sec-title h3{font-family:"Pixelify Sans",sans-serif;font-size:clamp(22px,3vw,30px);color:var(--night)}
-  .sec-title p{color:#4d5f7a;font-size:19px}
-  .card.fav{box-shadow:0 0 0 4px var(--red-2),0 0 0 8px #ffb0b7,8px 8px 0 8px rgba(200,50,60,.2)}
-  .card.fav:hover,.card.fav:focus-visible{box-shadow:0 0 0 4px var(--red-2),0 0 0 8px #ffb0b7,11px 11px 0 8px rgba(200,50,60,.25)}
-  .ribbon{position:absolute;top:10px;left:-6px;z-index:1;font-family:"Pixelify Sans",sans-serif;font-size:14px;color:#fff;background:var(--red);
-    padding:3px 10px;box-shadow:0 0 0 2px var(--ink),3px 3px 0 2px rgba(0,0,0,.25)}
+  .card.big .nm{font-size:23px}
+  .card.big .pr{font-size:30px}
   .card{position:relative;background:#fff;box-shadow:0 0 0 4px var(--ink),8px 8px 0 4px rgba(20,33,61,.18);cursor:pointer;display:flex;flex-direction:column;
     transition:transform .12s;border:0;text-align:left;font:inherit;color:inherit}
   .card:hover,.card:focus-visible{transform:translate(-3px,-3px);outline:none;box-shadow:0 0 0 4px var(--ink),11px 11px 0 4px rgba(20,33,61,.22)}
@@ -83,7 +78,6 @@
   .box .ph img{width:100%;height:100%;object-fit:contain;display:block;padding:8px}
   .box .info{padding:28px 26px 24px;display:flex;flex-direction:column;gap:10px}
   .badges{display:flex;gap:10px;flex-wrap:wrap}
-  .box .favb{font-family:"Pixelify Sans",sans-serif;font-size:15px;color:#fff;background:var(--red);padding:2px 8px;box-shadow:0 0 0 2px var(--ink)}
   .box .house{font-family:"Pixelify Sans",sans-serif;font-size:15px;color:#fff;background:var(--green);align-self:flex-start;padding:2px 8px;box-shadow:0 0 0 2px var(--ink)}
   .box .shop{text-transform:uppercase;color:var(--ink-2);letter-spacing:.05em;font-size:19px}
   .box h3{font-family:"Pixelify Sans",sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
@@ -147,9 +141,9 @@
     background:rgba(255,248,232,.95);color:var(--ink);padding:3px 7px 2px;box-shadow:0 0 0 2px var(--ink),3px 3px 0 2px rgba(20,33,61,.25);
     line-height:1.15;white-space:nowrap;max-width:48%;overflow:hidden;text-overflow:ellipsis;text-align:left}
   .hlabel.r{text-align:right}
+  .hlabel.big{font-size:clamp(11px,3.5vw,14px)}
   .hlabel b{display:block;font-weight:600}
   .hlabel span{font-family:"VT323",monospace;font-size:1.3em;color:var(--red);line-height:1}
-  .hlabel.fav{box-shadow:0 0 0 2px var(--red-2),0 0 0 4px #ffb0b7,3px 3px 0 4px rgba(200,50,60,.2)}
   .street-hint{position:absolute;left:50%;transform:translateX(-50%);font-family:"Pixelify Sans",sans-serif;font-size:13px;color:var(--ink);
     background:rgba(255,248,232,.9);padding:3px 9px;box-shadow:0 0 0 2px var(--ink);white-space:nowrap;animation:bob 1.4s ease-in-out infinite}
   @keyframes bob{50%{margin-top:5px}}
@@ -191,12 +185,13 @@
     .list{padding:30px 14px 50px}
     .list .sub{margin-bottom:18px;font-size:18px}
     .grid{grid-template-columns:1fr;gap:16px}
-    .sec-title{margin:14px 0 0}
-    .sec-title h3{font-size:22px}
-    .sec-title p{font-size:17px}
-    .card{flex-direction:row;align-items:stretch;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px rgba(20,33,61,.18)}
-    .card.fav{box-shadow:0 0 0 3px var(--red-2),0 0 0 6px #ffb0b7,5px 5px 0 6px rgba(200,50,60,.18)}
-    .card:hover,.card.fav:hover{transform:none}
+          .card{flex-direction:row;align-items:stretch;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px rgba(20,33,61,.18)}
+    .card:hover{transform:none}
+    .card.big{flex-direction:column}
+    .card.big .ph{width:100%;aspect-ratio:16/10;border-right:0;border-bottom:3px solid var(--ink)}
+    .card.big .nm{font-size:19px;-webkit-line-clamp:3}
+    .card.big .pr{font-size:25px}
+    .card.big::after{top:auto;bottom:12px;transform:none}
     .card:active{transform:translate(2px,2px)}
     .card .ph{width:104px;flex:none;aspect-ratio:1;border-bottom:0;border-right:3px solid var(--ink);align-self:center}
     .card .bd{padding:9px 12px 10px;display:flex;flex-direction:column;min-width:0;flex:1}
@@ -205,8 +200,7 @@
     .card .nm{font-size:16px;margin:.1em 0 .25em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
     .card .pr{font-size:21px;margin-top:auto}
     .card::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:28px;color:#b9a68c}
-    .ribbon{top:-10px;left:8px;font-size:12px;padding:2px 7px}
-    /* fiche : petit pop-up centré */
+      /* fiche : petit pop-up centré */
     dialog{width:min(88vw,380px);max-width:none;margin:auto;max-height:82svh}
     .box{margin:10px;grid-template-columns:minmax(0,1fr);max-height:calc(82svh - 20px);overflow-y:auto;
       box-shadow:0 0 0 3px var(--ink),0 0 0 7px var(--gold),0 0 0 10px var(--ink),8px 8px 0 10px rgba(0,0,0,.35)}
@@ -216,7 +210,7 @@
     .box .desc{font-size:16px;line-height:1.15}
     .box .note{font-size:14px}
     .box .price{font-size:28px}
-    .box .house,.box .favb{font-size:13px}
+    .box .house{font-size:13px}
     .box .alt{font-size:16px}
     .close{top:-4px;right:-4px;width:36px;height:36px}
     .nav{position:sticky;bottom:0;background:var(--paper);padding:8px 0 2px;margin-top:4px;gap:10px}
@@ -288,7 +282,7 @@
     <button class="close" id="close" aria-label="Fermer">✕</button>
     <div class="ph"><img id="m-img" alt=""><canvas id="m-art" class="pix" width="64" height="64"></canvas></div>
     <div class="info">
-      <div class="badges"><span class="house" id="m-house"></span><span class="favb" id="m-fav">❤ Coup de cœur</span></div>
+      <div class="badges"><span class="house" id="m-house"></span></div>
       <span class="shop" id="m-shop"></span>
       <h3 id="m-name"></h3>
       <p class="desc" id="m-desc"></p>
@@ -306,24 +300,24 @@
 
 <script>
 /* ================= LES CADEAUX =================
-   fav:true = coup de cœur (meilleure place dans le village, guirlande + cœur sur le toit, en tête de liste).
+   big:true = cadeau mis en avant : maison plus grande, en haut de la rue, grande carte en tête de liste.
    Pour ajouter un cadeau : copie un bloc, change les infos,
    et mets l'image dans le dossier img/. Une maison apparaît toute seule. */
 const GIFTS = [
   { name:"Square Melting Watch – Large Gold", shop:"Laphont", price:94.40,
     desc:"La montre « fondante » façon Dalí, boîtier carré doré.",
-    fav:true, house:"L'Horloger Fondant", img:"img/montre-laphont.jpg", url:"https://laphont.com/products/square-melting-watch-large-gold", icon:"watchGold" },
+    big:true, house:"L'Horloger Fondant", img:"img/montre-laphont.jpg", url:"https://laphont.com/products/square-melting-watch-large-gold", icon:"watchGold" },
   { name:"Tuxedo – Eau de Parfum 125 ml", shop:"YSL · Le Vestiaire des Parfums", price:335, approx:true,
     desc:"Patchouli, poivre, vanille. Le smoking en parfum.",
     note:"Format 125 ml. Prix indicatif (≈ 300 à 370 € selon les boutiques), à vérifier sur le site YSL.",
-    fav:true, house:"La Parfumerie du Smoking", img:"img/tuxedo.jpg", url:"https://www.yslbeauty.fr/parfums/le-vestiaire-des-parfums/tuxedo-eau-de-parfum/WW-51373YSL.html", icon:"perfumeDark" },
+    big:true, house:"La Parfumerie du Smoking", img:"img/tuxedo.jpg", url:"https://www.yslbeauty.fr/parfums/le-vestiaire-des-parfums/tuxedo-eau-de-parfum/WW-51373YSL.html", icon:"perfumeDark" },
   { name:"Canine Watch® – Silver Dial", shop:"22KG", price:275, was:285,
     desc:"Boîtier sculptural 40 mm, cadran brossé argent, lunette polie miroir.",
-    fav:true, house:"L'Atelier du Temps", img:"img/montre-22kg.jpg", url:"https://22kilogram.com/products/canine-watch%C2%AE-black-dial-copy", icon:"watchSilver" },
+    big:true, house:"L'Atelier du Temps", img:"img/montre-22kg.jpg", url:"https://22kilogram.com/products/canine-watch%C2%AE-black-dial-copy", icon:"watchSilver" },
   { name:"24 Rue de l'Université – Eau de Parfum 125 ml", shop:"YSL · Le Vestiaire des Parfums", price:335, approx:true,
     desc:"Bois de santal et daim, l'adresse de la maison YSL.",
     note:"Prix indicatif (125 ml), à vérifier sur le site YSL.",
-    fav:true, house:"L'Hôtel Particulier", img:"img/universite.jpg", url:"https://www.yslbeauty.fr/parfums/le-vestiaire-des-parfums/24-rue-de-l-universite/WW-51385YSL.html", icon:"perfumeAmber" },
+    big:true, house:"L'Hôtel Particulier", img:"img/universite.jpg", url:"https://www.yslbeauty.fr/parfums/le-vestiaire-des-parfums/24-rue-de-l-universite/WW-51385YSL.html", icon:"perfumeAmber" },
   { name:"Sac à main avec ceinture – Marron", shop:"Zara", price:59.95,
     desc:"Sac à main avec détail de ceinture, fermeture aimantée, trois compartiments intérieurs. 35 × 48 × 18 cm.",
     note:"Indiqué « peu d'unités » sur Zara au 06/12.",
@@ -430,19 +424,12 @@ musicBtn.onclick = () => { const on = Sound.toggleMusic(); musicBtn.setAttribute
 
 /* ================= LISTE ================= */
 const grid = document.getElementById("grid");
-const SECTIONS = [{title:"❤ Mes coups de cœur", sub:"Ceux qui me feraient le plus plaisir", test: g => g.fav},
-                  {title:"✨ J'aimerais bien aussi", sub:"", test: g => !g.fav}];
-SECTIONS.forEach(sec => {
-  const items = GIFTS.map((g, i) => [g, i]).filter(([g]) => sec.test(g));
-  if (!items.length) return;
-  const hd = document.createElement("div"); hd.className = "sec-title";
-  hd.innerHTML = `<h3>${sec.title}</h3>${sec.sub ? `<p>${sec.sub}</p>` : ""}`; grid.appendChild(hd);
-  items.forEach(([g, i]) => addCard(g, i));
-});
+GIFTS.map((g, i) => [g, i]).sort((a, b) => (b[0].big ? 1 : 0) - (a[0].big ? 1 : 0) || a[1] - b[1]).forEach(([g, i]) => addCard(g, i));
 function addCard(g, i){
   const b = document.createElement("button");
-  b.className = "card" + (g.fav ? " fav" : "");
-  b.innerHTML = `${g.fav ? `<span class="ribbon">❤ Coup de cœur</span>` : ""}<div class="ph"><canvas class="pix" width="${g.art ? 64 : 96}" height="${g.art ? 64 : 96}" aria-label="${g.name}"></canvas></div>
+  b.className = "card" + (g.big ? " big" : "");
+  const pw = g.art ? 64 : g.big ? 160 : 96, ph = g.art ? 64 : g.big ? 100 : 96;
+  b.innerHTML = `<div class="ph"><canvas class="pix" width="${pw}" height="${ph}" aria-label="${g.name}"></canvas></div>
     <div class="bd"><span class="num">🏠 ${houseName(g, i)}</span><div class="shop">${g.shop}</div>
     <div class="nm">${g.name}</div><div class="pr">${priceLabel(g)}</div></div>`;
   b.onclick = () => { Sound.knock(); openGift(i); };
@@ -469,14 +456,14 @@ function pixelate(src, cv){
       if (Math.abs(px[i]-r) + Math.abs(px[i+1]-g) + Math.abs(px[i+2]-b) > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
     if (x1 <= x0 || y1 <= y0 || (x1 - x0) * (y1 - y0) > aw * ah * .9) { x0 = 0; y0 = 0; x1 = aw - 1; y1 = ah - 1; }  // photo pleine : on garde tout
     // 2) rendu : fond uni de la couleur des bords + produit recadré et centré
-    const c = cv.getContext("2d"), N = cv.width, pad = Math.round(N * .07);
-    c.fillStyle = `rgb(${r|0},${g|0},${b|0})`; c.fillRect(0, 0, N, N);
+    const c = cv.getContext("2d"), NW = cv.width, NH = cv.height, pad = Math.round(Math.min(NW, NH) * .07);
+    c.fillStyle = `rgb(${r|0},${g|0},${b|0})`; c.fillRect(0, 0, NW, NH);
     const sx = x0 / k0, sy = y0 / k0, sw = (x1 - x0 + 1) / k0, sh = (y1 - y0 + 1) / k0;
-    const k = Math.min((N - pad*2) / sw, (N - pad*2) / sh), w = sw * k, h = sh * k;
+    const k = Math.min((NW - pad*2) / sw, (NH - pad*2) / sh), w = sw * k, h = sh * k;
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
-    c.drawImage(im, sx, sy, sw, sh, (N - w)/2, (N - h)/2, w, h);
+    c.drawImage(im, sx, sy, sw, sh, (NW - w)/2, (NH - h)/2, w, h);
     // 3) palette réduite pour l'effet pixel art (le blanc reste blanc)
-    const d = c.getImageData(0, 0, N, N), a = d.data, q = 255 / 12;
+    const d = c.getImageData(0, 0, NW, NH), a = d.data, q = 255 / 12;
     for (let i = 0; i < a.length; i += 4) for (let j = 0; j < 3; j++) a[i+j] = Math.min(255, Math.round(a[i+j] / q) * q);
     c.putImageData(d, 0, 0);
   };
@@ -585,7 +572,6 @@ function openGift(i){
   if (g.art) drawArt(g.art, ma); else mi.src = g.img;
   document.getElementById("m-img").alt = g.name;
   document.getElementById("m-house").textContent = `🏠 ${houseName(g, current)}`;
-  document.getElementById("m-fav").style.display = g.fav ? "" : "none";
   document.getElementById("m-shop").textContent = g.shop;
   document.getElementById("m-name").textContent = g.name;
   document.getElementById("m-desc").textContent = g.desc || "";
@@ -695,20 +681,23 @@ function layout(){
   PORTRAIT = innerWidth < 760 && aspect < .9;
   document.body.classList.toggle("portrait", PORTRAIT);
   const nH = Math.min(GIFTS.length, SLOT_PAIRS.length * 2);
-  if (PORTRAIT) { W = P_W; H = P_FIRST + (nH - 1) * P_STEP + 70; }
+  const order = GIFTS.map((g, i) => i).sort((a, b) => (GIFTS[b].big ? 1 : 0) - (GIFTS[a].big ? 1 : 0) || a - b);
+  // rue verticale : chaque maison descend un peu ; les grandes maisons prennent plus de place
+  const pBase = []; order.forEach((i, k) => { const big = GIFTS[i].big, prevBig = k && GIFTS[order[k-1]].big;
+    pBase.push(k === 0 ? P_FIRST + (big ? 10 : 0) : pBase[k-1] + (big || prevBig ? 46 : P_STEP)); });
+  if (PORTRAIT) { W = P_W; H = pBase[Math.min(nH, pBase.length) - 1] + 70; }
   else { H = 216; W = Math.max(360, Math.min(480, Math.round(H * aspect))); }
   [cv, bg, treeLayer, foreLayer].forEach(c => { c.width = W; c.height = H; });
   const cx = Math.round(W/2), spread = Math.max(1, Math.min(1.3, (W/2 - 20) / 160));
-  const order = GIFTS.map((g, i) => i).sort((a, b) => (GIFTS[b].fav ? 1 : 0) - (GIFTS[a].fav ? 1 : 0) || a - b);
   houses = order.slice(0, SLOT_PAIRS.length * 2).map((i, k) => {
     const gift = GIFTS[i];
     if (PORTRAIT) { // maisons en zigzag de part et d'autre de la rue
-      const w = 56, hh = 30, base = P_FIRST + k * P_STEP, x = k % 2 ? W - 8 - w : 8, rh = Math.round(w*0.42);
-      return { i, x, y:base - hh, w, h:hh, base, rh, top:base - hh - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, fav:!!gift.fav };
+      const w = gift.big ? 70 : 56, hh = gift.big ? 36 : 30, base = pBase[k], x = k % 2 ? W - 6 - w : 6, rh = Math.round(w*0.42);
+      return { i, k, x, y:base - hh, w, h:hh, base, rh, top:base - hh - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, big:!!gift.big };
     }
-    const s = SLOT_PAIRS[k >> 1], side = k % 2 ? 1 : -1, w = s.w;
+    const s = SLOT_PAIRS[k >> 1], side = k % 2 ? 1 : -1, sc = gift.big ? 1.2 : 1, w = Math.round(s.w * sc), hh = Math.round(s.h * sc);
     const x = Math.round(cx + side * s.dx * spread - w/2), rh = Math.round(w*0.42);
-    return { i, x, y:s.base - s.h, w, h:s.h, base:s.base, rh, top:s.base - s.h - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, fav:!!gift.fav };
+    return { i, k, x, y:s.base - hh, w, h:hh, base:s.base, rh, top:s.base - hh - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, big:!!gift.big };
   });
   drawBackground();
   placeSigns();
@@ -736,10 +725,10 @@ function buildLabels(){
   end.style.top = (H - 26) / H * 100 + "%"; end.textContent = "🎄 Fin de la rue · Joyeux Noël !";
   box.appendChild(end);
   houses.forEach(h => { const g = GIFTS[h.i], right = h.x > W/2, b = document.createElement("button");
-    b.className = "hlabel" + (right ? " r" : "") + (g.fav ? " fav" : "");
+    b.className = "hlabel" + (right ? " r" : "") + (g.big ? " big" : "");
     b.style.top = (h.base + 3) / H * 100 + "%";
     if (right) b.style.right = (W - h.x - h.w) / W * 100 + "%"; else b.style.left = h.x / W * 100 + "%";
-    b.innerHTML = `<b>${g.fav ? "❤ " : ""}${houseName(g, h.i)}</b><span>${priceLabel(g)}</span>`;
+    b.innerHTML = `<b>${houseName(g, h.i)}</b><span>${priceLabel(g)}</span>`;
     b.onclick = () => { Sound.knock(); hover = h.i; setTimeout(() => { openGift(h.i); hover = -1; }, 280); };
     box.appendChild(b); });
 }
@@ -808,19 +797,22 @@ function drawBackground(){
   const ell = (ecx, ecy, rx, ry, col, dither) => { for (let y = -ry; y <= ry; y++) { const dx = Math.round(rx * Math.sqrt(1 - (y/ry)**2));
       if (!dither) px(g, ecx - dx, ecy + y, dx*2, 1, col);
       else for (let x = -dx; x < dx; x++) if ((x + y) % 2 === 0) px(g, ecx + x, ecy + y, 1, 1, col); } };
-  ell(cx, 178, Math.round(W*.36), 26, "#f4e9cc", true);
-  ell(cx, 178, Math.round(W*.32), 22, "#f6ecd2");
-  ell(cx, 176, Math.round(W*.22), 15, "#fbf3df");
+  // la place : anneaux de lumière en aplats (même style que le reste du village)
+  ell(cx, 180, Math.round(W*.38) + 2, 27, "#eef0f0");
+  ell(cx, 180, Math.round(W*.38), 25, "#f2ecdc");
+  ell(cx, 179, Math.round(W*.3), 20, "#f6eed8");
+  ell(cx, 178, Math.round(W*.2), 13, "#faf1dc");
   // chemin (paysage) ou rue qui descend (vertical)
   lamps = [];
   if (!PORTRAIT) { for (let y = 0; y < 40; y++) { const hw = 10 + y*.9; for (let x = -hw; x < hw; x++) if ((x + y) % 3) px(g, cx + x, 176 + y, 1, 1, "#efe3c3"); } }
   else {
-    for (let y = STREET_TOP - 12; y < H; y++) { const c = streetX(y), hw = 13 + Math.max(0, STREET_TOP + 14 - y) * 1.1;
-      for (let x = -hw; x <= hw; x++) { let col = (x * 3 + y * 7) % 11 === 0 ? "#ddd2b8" : "#ebe3cf";
-        if (Math.abs(Math.abs(x) - 5) < 1 && y % 3) col = "#d9cdb0";
-        px(g, c + x, y, 1, 1, col); }
-      px(g, c - hw - 1, y, 1, 1, "#ffffff"); px(g, c + hw + 1, y, 1, 1, "#ffffff"); px(g, c - hw - 2, y, 1, 1, "#cfdcee"); px(g, c + hw + 2, y, 1, 1, "#cfdcee"); }
-    for (let i = 0; i < 70; i++) { const y = STREET_TOP + r() * (H - STREET_TOP), c = streetX(y) + (r() - .5) * 18; px(g, c, y, 1, 1, "#cbbd9c"); px(g, c + 2, y + 1, 1, 1, "#cbbd9c"); }
+    for (let y = STREET_TOP - 4; y < H; y++) { const c = streetX(y), hw = Math.round(13 + Math.max(0, STREET_TOP + 10 - y) * 1.4);
+      px(g, c - hw, y, hw * 2 + 1, 1, "#f2ecdc");
+      px(g, c - hw + 3, y, hw * 2 - 5, 1, "#eee5d0");
+      px(g, c - 6, y, 2, 1, "#e6dcc3"); px(g, c + 5, y, 2, 1, "#e6dcc3");
+      px(g, c - hw - 2, y, 2, 1, "#ffffff"); px(g, c + hw + 1, y, 2, 1, "#ffffff"); }
+    for (let i = 0; i < 40; i++) { const y = Math.round(STREET_TOP + 10 + r() * (H - STREET_TOP - 20)), c = streetX(y) + Math.round((r() - .5) * 14);
+      px(g, c, y, 2, 1, "#ddd2b8"); px(g, c + 3, y + 2, 2, 1, "#ddd2b8"); }
     // réverbères, en alternance de chaque côté
     for (let y = P_FIRST + 22, k = 0; y < H - 30; y += 80, k++) { const x = streetX(y) + (k % 2 ? 19 : -19); lamps.push({x, y});
       px(g, x, y - 17, 1, 17, "#2a2e36"); px(g, x - 1, y, 3, 1, "#2a2e36"); px(g, x - 1, y - 20, 3, 3, "#2a2e36"); px(g, x, y - 19, 1, 1, "#ffe9a0");
@@ -888,48 +880,98 @@ function drawTree(cx){
     px(g, x + Math.floor(w/2) - 1, y - 1, 3, 1, rib); });
 }
 
+/* Styles de maisons : chaque maison du village a le sien */
+const HOUSE_STYLES = [
+  {name:"chalet",   pat:"planks",  c:"#8a5434", d:"#6e3f25", l:"#a8693f", eave:"#6b3b2a", door:"#5a3220", trim:"#3a2414", extra:"shutters", shut:"#2f7a3f", chim:1},
+  {name:"pierre",   pat:"stone",   c:"#8d939c", d:"#6b7078", l:"#b2b7bf", eave:"#3a3f48", door:"#2f5a8a", trim:"#2a2e36", extra:"round",    chim:-1},
+  {name:"colombage",pat:"timber",  c:"#efe2c4", d:"#5a3220", l:"#fff4dc", eave:"#8a3a2a", door:"#8a3a2a", trim:"#5a3220", extra:"holly",    chim:1},
+  {name:"brique",   pat:"brick",   c:"#a4473a", d:"#7d3128", l:"#c25c4c", eave:"#3a2a2a", door:"#2f7a3f", trim:"#f4efe2", extra:"lantern",  chim:-1},
+  {name:"chalet bleu",pat:"planks",c:"#4a6fa5", d:"#3a5785", l:"#6688bb", eave:"#2a3a5c", door:"#e8b04a", trim:"#f4efe2", extra:"balcony",  chim:1},
+  {name:"rondins",  pat:"logs",    c:"#9a6a40", d:"#6e4527", l:"#c08a58", eave:"#5a3a22", door:"#4a2a18", trim:"#3a2414", extra:"lantern",  chim:-1},
+  {name:"tourelle", pat:"plaster", c:"#e6d2b0", d:"#c4ab84", l:"#f6e8cc", eave:"#5a3a6a", door:"#7a3a5a", trim:"#4a2e3a", extra:"turret",   chim:1},
+  {name:"verte",    pat:"plaster", c:"#5f8a5a", d:"#476c43", l:"#7fae79", eave:"#3a2a20", door:"#c8323c", trim:"#f4efe2", extra:"shutters", shut:"#f4efe2", chim:-1},
+  {name:"ocre",     pat:"plaster", c:"#c98d3e", d:"#a5702c", l:"#e0a85a", eave:"#6b3b2a", door:"#2a4a6a", trim:"#3a2414", extra:"shutters", shut:"#2a4a6a", chim:1},
+];
 function drawHouse(h, unlit){
+  const S = HOUSE_STYLES[(h.k ?? h.i) % HOUSE_STYLES.length];
   const WIN = unlit ? "#26324d" : "#ffcf5a", WIN2 = unlit ? "#34446a" : "#fff0b0";
-  const [c, dark, light] = h.wall, {x, y, w, base, rh} = h, cx = x + Math.floor(w/2);
+  const {x, y, w, base, rh} = h, cx = x + Math.floor(w/2), H0 = h.h;
+  const r = rng(h.k * 97 + 13);
   // ombre au sol
   for (let k = -3; k < w + 3; k++) if (k % 2 === 0) px(g, x + k, base, 1, 2, "#aebfd6");
-  // mur
-  px(g, x, y, w, h.h, c);
-  for (let yy = y + 2; yy < base; yy += 3) px(g, x, yy, w, 1, dark);
-  px(g, x, y, 2, h.h, dark); px(g, x + w - 2, y, 2, h.h, light);
-  // pignon (mur triangulaire sous le toit)
-  for (let i = 0; i < rh; i++) { const hw = Math.round((w/2) * i / rh); px(g, cx - hw, y - rh + i, hw*2, 1, i % 3 === 2 ? dark : c); }
-  // toit enneigé
+  // mur + motif
+  px(g, x, y, w, H0, S.c);
+  if (S.pat === "planks") for (let yy = y + 2; yy < base; yy += 3) px(g, x, yy, w, 1, S.d);
+  if (S.pat === "logs") for (let yy = y; yy < base; yy += 4) { px(g, x, yy, w, 1, S.l); px(g, x, yy + 3, w, 1, S.d);
+      px(g, x - 1, yy + 1, 2, 2, "#d9b47f"); px(g, x + w - 1, yy + 1, 2, 2, "#d9b47f"); }
+  if (S.pat === "brick") for (let yy = y; yy < base; yy += 3) { px(g, x, yy + 2, w, 1, "#c99a8e");
+      for (let xx = x + ((yy / 3) % 2 ? 2 : 5); xx < x + w; xx += 6) px(g, xx, yy, 1, 2, "#c99a8e"); }
+  if (S.pat === "stone") for (let yy = y; yy < base; yy += 4) { let xx = x + ((yy / 4) % 2 ? -2 : 0);
+      while (xx < x + w) { const bw = 4 + Math.floor(r() * 4); const sx0 = Math.max(x, xx), sx1 = Math.min(x + w, xx + bw);
+        if (sx1 > sx0) { px(g, sx0, yy, sx1 - sx0, 3, r() < .5 ? S.c : S.l); px(g, sx0, yy + 3, sx1 - sx0, 1, S.d); px(g, sx1 - 1, yy, 1, 3, S.d); }
+        xx += bw; } }
+  if (S.pat === "plaster") { for (let i = 0; i < w * H0 / 14; i++) px(g, x + r() * w, y + r() * H0, 1, 1, r() < .5 ? S.d : S.l);
+      px(g, x, base - 3, w, 3, "#8d939c"); for (let xx = x; xx < x + w; xx += 4) px(g, xx, base - 3, 1, 3, "#6b7078"); }
+  px(g, x, y, 2, H0, S.d); px(g, x + w - 2, y, 2, H0, S.l);
+  if (S.pat === "timber") { // colombages : cadre, poutre centrale et croix
+    const by = y + Math.round(H0 * .45);
+    px(g, x, y, w, 2, S.d); px(g, x, by, w, 2, S.d); px(g, x, y, 2, H0, S.d); px(g, x + w - 2, y, 2, H0, S.d); px(g, cx - 1, y, 2, by - y, S.d);
+    for (const [x0, dir] of [[x + 2, 1], [x + w - 3, -1]]) for (let k = 0; k < by - y - 2; k++) px(g, x0 + dir * Math.round(k * 1.2), y + 2 + k, 2, 1, S.d);
+  }
+  // pignon
+  for (let i = 0; i < rh; i++) { const hw = Math.round((w/2) * i / rh);
+    px(g, cx - hw, y - rh + i, hw*2, 1, S.pat === "planks" || S.pat === "logs" ? (i % 3 === 2 ? S.d : S.c) : S.pat === "timber" ? "#efe2c4" : S.c); }
+  if (S.pat === "timber") { for (let i = 0; i < rh; i++) px(g, cx - 1, y - rh + i, 2, 1, S.d); }
+  // toit enneigé, avec le bord du toit (tuiles/ardoises) visible dessous
   for (let i = 0; i <= rh + 2; i++) { const hw = Math.round((w/2 + 4) * i / (rh + 2));
     const yy = y - rh - 2 + i;
     px(g, cx - hw - 1, yy, 4, 1, i < rh ? "#f4f8ff" : "#dbe6f4"); px(g, cx + hw - 3, yy, 4, 1, i < rh ? "#dfe9f6" : "#c3d2e6");
-    if (i > 1) { px(g, cx - hw + 3, yy, 1, 1, "#6b3b2a"); px(g, cx + hw - 4, yy, 1, 1, "#6b3b2a"); } }
-  // stalactites
+    if (i > 1) { px(g, cx - hw + 3, yy, 1, 1, S.eave); px(g, cx + hw - 4, yy, 1, 1, S.eave); } }
+  px(g, x - 3, y, w + 6, 1, S.eave);
   for (let k = -3; k < w + 3; k += 3) px(g, x + k, y + 1, 1, 1 + ((k * 7) % 3 === 0 ? 1 : 0), "#e8f1fb");
-  // cheminée
-  const chx = cx + Math.round(w * .2), chy = y - Math.round(rh * .75);
-  px(g, chx, chy - 6, 5, 8, "#7a3a2c"); px(g, chx, chy - 6, 5, 1, "#5a281e"); px(g, chx - 1, chy - 8, 7, 2, "#f4f8ff");
-  chimneys.push({x: chx + 2, y: chy - 9, i: h.i});
-  // fenêtre du pignon
-  const gw = Math.max(4, Math.round(w * .14));
-  px(g, cx - gw/2 - 1, y - Math.round(rh*.5) - 1, gw + 2, gw + 1, "#3a2414");
-  px(g, cx - gw/2, y - Math.round(rh*.5), gw, gw - 1, WIN);
-  px(g, cx - gw/2, y - Math.round(rh*.5), gw/2, 1, WIN2);
+  // tourelle
+  if (S.extra === "turret") { const tx = h.x + Math.floor(h.w/2) < W/2 ? x + 1 : x + w - 11, ty = y - Math.round(rh * .55);
+    px(g, tx, ty, 10, base - ty, S.c); px(g, tx, ty, 1, base - ty, S.d); px(g, tx + 9, ty, 1, base - ty, S.l);
+    for (let i = 0; i < 11; i++) { const hw = Math.round(i * .6); px(g, tx + 5 - hw, ty - 11 + i, hw * 2 + 1, 1, i < 9 ? "#f4f8ff" : S.eave); }
+    px(g, tx + 5, ty - 13, 1, 2, "#ffd24a");
+    px(g, tx + 3, ty + 4, 4, 5, S.trim); px(g, tx + 4, ty + 5, 2, 3, WIN); }
+  // cheminée (côté selon le style)
+  const chx = cx + S.chim * Math.round(w * .22) - (S.chim < 0 ? 4 : 0), chy = y - Math.round(rh * .72);
+  if (S.extra !== "turret" || S.chim > 0) {
+    const brick = S.pat === "stone" ? "#6b7078" : "#7a3a2c";
+    px(g, chx, chy - 6, 5, 8, brick); px(g, chx, chy - 6, 5, 1, "#3a2420"); px(g, chx - 1, chy - 8, 7, 2, "#f4f8ff");
+    chimneys.push({x: chx + 2, y: chy - 9, i: h.i}); }
+  // fenêtre du pignon (ronde ou carrée)
+  const gw = Math.max(4, Math.round(w * .14)), gy = y - Math.round(rh*.5);
+  if (S.extra === "round") { const rr = Math.round(gw / 2) + 1;
+    for (let yy = -rr; yy <= rr; yy++) for (let xx = -rr; xx <= rr; xx++) { const d = xx*xx + yy*yy;
+      if (d <= rr*rr) px(g, cx + xx, gy + 2 + yy, 1, 1, d > (rr-1)*(rr-1) ? S.trim : (yy < 0 && xx < 0 ? WIN2 : WIN)); } }
+  else { px(g, cx - gw/2 - 1, gy - 1, gw + 2, gw + 1, S.trim); px(g, cx - gw/2, gy, gw, gw - 1, WIN); px(g, cx - gw/2, gy, gw/2, 1, WIN2); }
+  // balcon sous la fenêtre du pignon
+  if (S.extra === "balcony") { const bw = Math.round(w * .44), bx = cx - Math.floor(bw/2);
+    px(g, bx, y - 1, bw, 1, "#5a3220"); px(g, bx, y - 5, bw, 1, "#5a3220");
+    for (let xx = bx; xx < bx + bw; xx += 2) px(g, xx, y - 4, 1, 3, "#7a4a2e"); px(g, bx, y - 6, bw, 1, "#f4f8ff"); }
   // fenêtres du rez-de-chaussée
-  const ww = Math.max(6, Math.round(w * .18)), wh = Math.max(5, Math.round(h.h * .3)), wy = y + Math.round(h.h * .22);
+  const ww = Math.max(6, Math.round(w * .18)), wh = Math.max(5, Math.round(H0 * .3)), wy = y + Math.round(H0 * .22);
   [x + Math.round(w*.12), x + w - Math.round(w*.12) - ww].forEach(wx => {
-    px(g, wx - 1, wy - 1, ww + 2, wh + 2, "#3a2414"); px(g, wx, wy, ww, wh, WIN);
+    if (S.extra === "turret" && Math.abs(wx - (h.x + Math.floor(h.w/2) < W/2 ? x + 1 : x + w - 11)) < 10) return;
+    if (S.extra === "shutters") { px(g, wx - 3, wy - 1, 2, wh + 2, S.shut); px(g, wx + ww + 1, wy - 1, 2, wh + 2, S.shut);
+      for (let k = 0; k < wh + 2; k += 2) { px(g, wx - 3, wy - 1 + k, 2, 1, "rgba(0,0,0,.18)"); px(g, wx + ww + 1, wy - 1 + k, 2, 1, "rgba(0,0,0,.18)"); } }
+    px(g, wx - 1, wy - 1, ww + 2, wh + 2, S.trim); px(g, wx, wy, ww, wh, WIN);
     px(g, wx, wy, ww, 1, WIN2); px(g, wx + Math.floor(ww/2), wy, 1, wh, "#7a4a1e"); px(g, wx, wy + Math.floor(wh/2), ww, 1, "#7a4a1e");
     px(g, wx - 1, wy + wh + 1, ww + 2, 2, "#f4f8ff");
-    // reflet sur la neige
+    if (S.extra === "holly") { for (let k = 0; k < ww + 2; k++) px(g, wx - 1 + k, wy + wh + 1, 1, 1, k % 3 ? "#2f7a3f" : "#c8323c"); }
     if (!unlit) for (let k = 0; k < ww + 4; k += 2) px(g, wx - 2 + k, base + 2, 1, 1, "#f3dc9a"); });
   // porte + couronne
-  const dw = Math.max(6, Math.round(w * .2)), dh = Math.round(h.h * .5);
-  px(g, cx - dw/2 - 1, base - dh - 1, dw + 2, dh + 1, "#2a1a10"); px(g, cx - dw/2, base - dh, dw, dh, "#5a3220");
-  px(g, cx - dw/2 + 1, base - dh + 1, 1, dh - 2, "#6e4029"); px(g, cx + dw/2 - 2, base - Math.round(dh*.45), 1, 1, "#ffd24a");
+  const dw = Math.max(6, Math.round(w * .2)), dh = Math.round(H0 * .5);
+  px(g, cx - dw/2 - 1, base - dh - 1, dw + 2, dh + 1, S.trim === "#f4efe2" ? "#2a1a10" : S.trim); px(g, cx - dw/2, base - dh, dw, dh, S.door);
+  px(g, cx - dw/2 + 1, base - dh + 1, 1, dh - 2, "rgba(255,255,255,.18)"); px(g, cx + dw/2 - 2, base - Math.round(dh*.45), 1, 1, "#ffd24a");
   const wrx = cx - 1, wry = base - dh + 2;
   px(g, wrx - 1, wry, 4, 1, "#2f7a3f"); px(g, wrx - 1, wry + 3, 4, 1, "#2f7a3f"); px(g, wrx - 2, wry + 1, 1, 2, "#2f7a3f"); px(g, wrx + 3, wry + 1, 1, 2, "#2f7a3f");
   px(g, wrx, wry + 3, 2, 1, "#c8323c");
+  // lanterne à côté de la porte
+  if (S.extra === "lantern") { const lx = cx + Math.ceil(dw/2) + 2, ly = base - dh;
+    px(g, lx, ly, 3, 4, "#2a2e36"); px(g, lx + 1, ly + 1, 1, 2, unlit ? "#4a4a3a" : "#ffe27a"); px(g, lx + 1, ly - 1, 1, 1, "#2a2e36"); }
   // tas de neige
   for (let k = -2; k < w + 2; k++) { const hh = 1 + Math.round(1.5 + Math.sin(k * .5 + h.i) * 1.5); px(g, x + k, base - hh + 1, 1, hh, k % 5 ? "#f4f8ff" : "#dbe6f4"); }
 }
@@ -951,9 +993,9 @@ function frame(now){
   items.push({y: TREE_BASE, draw: () => drawTreeLive(t, cx)});
   items.push({y: FIRE.y, draw: () => drawCampfire(t, cx)});
   items.push({y: Eggs.snowmanBase(), draw: () => Eggs.snowman(t)});
-  if (PORTRAIT && L >= LIGHT.winFrom) lamps.forEach((lp, k) => { const fl = .2 + Math.sin(t*5 + k) * .03;
-    const gr = ctx.createRadialGradient(lp.x + .5, lp.y - 18, 1, lp.x + .5, lp.y - 10, 16);
-    gr.addColorStop(0, `rgba(255,220,140,${fl * 2})`); gr.addColorStop(1, "rgba(255,220,140,0)"); ctx.fillStyle = gr; ctx.fillRect(lp.x - 16, lp.y - 34, 33, 36); });
+  if (PORTRAIT && L >= LIGHT.winFrom) lamps.forEach(lp => {
+    pixRing(ctx, lp.x, lp.y - 17, 7, 6, "rgba(255,220,140,.16)"); pixRing(ctx, lp.x, lp.y - 18, 4, 3, "rgba(255,230,160,.22)");
+    pixRing(ctx, lp.x, lp.y + 1, 9, 2, "rgba(255,220,140,.18)"); });
   walkers.forEach(w => { if (w.street) { const span = H - STREET_TOP - 30, pos = ((w.p + t * 5 * w.dir) % span + span) % span;
       w.y = STREET_TOP + 16 + pos; w.x = streetX(w.y) + w.lane; items.push({y: w.y, draw: () => drawWalker(w, t)}); return; }
     w.t += w.sp * 16; w.x = cx + Math.cos(w.t) * W * .22; w.y = 181 + Math.sin(w.t) * 13;
@@ -977,16 +1019,20 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
+/* ellipse pleine en pixels (halos au même style que le décor) */
+function pixRing(c, ecx, ecy, rx, ry, col){
+  c.fillStyle = col;
+  for (let y = -ry; y <= ry; y++) { const dx = Math.round(rx * Math.sqrt(1 - (y/ry)**2)); c.fillRect(Math.round(ecx - dx), Math.round(ecy + y), dx * 2 + 1, 1); }
+}
 /* ================= FEU DE CAMP ================= */
 const FIRE = { y: 190, sparks: [] };
 function drawCampfire(t, cx){
   const fy = FIRE.y, lit = L >= .3;
   if (lit) { // halo chaud qui vacille sur la neige
-    const fl = .8 + Math.sin(t*9) * .08 + Math.sin(t*23) * .06;
-    const gr = ctx.createRadialGradient(cx, fy - 4, 2, cx, fy - 2, 34 * fl);
-    gr.addColorStop(0, "rgba(255,190,90,.45)"); gr.addColorStop(.5, "rgba(255,150,60,.16)"); gr.addColorStop(1, "rgba(255,140,60,0)");
-    ctx.fillStyle = gr; ctx.fillRect(cx - 40, fy - 40, 80, 56);
-    for (let x = -14; x <= 14; x++) if (x % 2 === 0) px(ctx, cx + x, fy + 3 + (x % 4 === 0 ? 1 : 0), 1, 1, "rgba(255,200,120,.35)");
+    const fl = Math.sin(t*9) + Math.sin(t*23) * .6 > .4 ? 1 : 0;
+    pixRing(ctx, cx, fy - 1, 26 + fl, 9 + fl, "rgba(255,180,90,.10)");
+    pixRing(ctx, cx, fy - 1, 18 + fl, 6 + fl, "rgba(255,180,90,.14)");
+    pixRing(ctx, cx, fy - 1, 11, 4, "rgba(255,200,120,.20)");
   }
   // cercle de pierres (arrière)
   for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283, x = cx + Math.cos(a) * 10, y = fy + Math.sin(a) * 3.2;
@@ -1027,9 +1073,9 @@ function drawTreeLive(t, cx){
   if (L < LIGHT.star) return;
   const sy = 30, pulse = Math.sin(t*3) > 0, since = L - LIGHT.star;
   if (since < .7) { const rr = 4 + since * 60, al = 1 - since / .7;
-    ctx.fillStyle = `rgba(255,240,170,${al * .35})`; ctx.beginPath(); ctx.arc(cx + .5, sy + .5, rr, 0, 7); ctx.fill();
-    ctx.fillStyle = `rgba(255,255,255,${al * .5})`; ctx.beginPath(); ctx.arc(cx + .5, sy + .5, rr * .35, 0, 7); ctx.fill(); }
-  ctx.fillStyle = "rgba(255,230,120,.18)"; ctx.beginPath(); ctx.arc(cx + .5, sy + .5, pulse ? 11 : 9, 0, 7); ctx.fill();
+    pixRing(ctx, cx, sy, Math.round(rr), Math.round(rr), `rgba(255,240,170,${al * .35})`);
+    pixRing(ctx, cx, sy, Math.round(rr * .35), Math.round(rr * .35), `rgba(255,255,255,${al * .5})`); }
+  pixRing(ctx, cx, sy, pulse ? 10 : 9, pulse ? 10 : 9, "rgba(255,230,120,.14)"); pixRing(ctx, cx, sy, 6, 6, "rgba(255,230,120,.14)");
   const star = ["...#...","...#...","#######",".#####.","..###..",".##.##.","#.....#"];
   star.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch === "#") px(ctx, cx - 3 + xx, sy - 3 + yy, 1, 1, (xx + yy) % 3 ? "#ffd84a" : "#fff3a0"); }));
 }
@@ -1043,20 +1089,11 @@ function drawWalker(w, t){
 // une maison : halo au survol, la maison, puis son enseigne qui se balance
 function drawHouseLive(h, t){
   const hc = h.x + Math.floor(h.w/2), on = hover === h.i;
-  if (on) { ctx.fillStyle = "rgba(255,220,120,.28)"; ctx.beginPath(); ctx.ellipse(hc, h.base - h.h/2, h.w*.75, h.h, 0, 0, 7); ctx.fill(); }
+  if (on) pixRing(ctx, hc, h.base - h.h/2, Math.round(h.w*.75), h.h, "rgba(255,220,120,.28)");
   const litAt = LIGHT.winFrom + h.lightOrder * LIGHT.winStep, lit = L >= litAt;
   if (lit && h.dinged === false) { h.dinged = true; Sound.ding(h.lightOrder); }
   ctx.drawImage(lit ? h.layer : h.layerDark, 0, 0);
-  if (lit && L - litAt < .35) { ctx.fillStyle = `rgba(255,220,120,${.5 * (1 - (L - litAt) / .35)})`;
-    ctx.beginPath(); ctx.ellipse(hc, h.y + h.h * .4, h.w * .6, h.h * .7, 0, 0, 7); ctx.fill(); }
-  if (h.fav && lit) { // coup de cœur : guirlande qui clignote sur le toit + petit cœur qui bat
-    const cols = ["#ff4d5a", "#ffd24a", "#5ad15a", "#6fb4ff"];
-    for (let k = 1; k <= h.rh + 2; k += 2) { const hw = Math.round((h.w/2 + 4) * k / (h.rh + 2)), yy = h.y - h.rh - 2 + k + 1;
-      const c1 = cols[(k + Math.floor(t * 3)) % 4], c2 = cols[(k + 2 + Math.floor(t * 3)) % 4];
-      px(ctx, hc - hw - 1, yy, 1, 1, c1); px(ctx, hc + hw, yy, 1, 1, c2); }
-    if (!on) { const beat = Math.sin(t * 5 + h.i) > .6 ? 1 : 0;
-      drawSprite(ctx, beat ? "heartBig" : "heart", hc - 4, h.top - 11 - beat); }
-  }
+  if (lit && L - litAt < .35) pixRing(ctx, hc, h.y + h.h * .4, Math.round(h.w * .6), Math.round(h.h * .7), `rgba(255,220,120,${.5 * (1 - (L - litAt) / .35)})`);
   if (h === Eggs.catHouse()) Eggs.cat(h, t);
   if (on) drawSprite(ctx, "gift", hc - 4, h.top - 12 + Math.round(Math.abs(Math.sin(t*5)) * -3));
   if (h.mount === "gable") {          // enseigne fixée sur le pignon
@@ -1100,7 +1137,7 @@ cv.addEventListener("pointermove", e => {
   hover = h ? h.i : -1;
   cv.classList.toggle("pointer", !!h);
   if (h) { const g2 = GIFTS[h.i];
-    tip.innerHTML = `${g2.fav ? "❤ " : ""}${houseName(g2, h.i)} · <b>${priceLabel(g2)}</b>`;
+    tip.innerHTML = `${houseName(g2, h.i)} · <b>${priceLabel(g2)}</b>`;
     const hr = document.getElementById("hero").getBoundingClientRect();
     tip.style.left = rect.left - hr.left + (h.x + h.w/2) / W * rect.width + "px";
     tip.style.top = rect.top - hr.top + (h.top - 16) / H * rect.height + "px";
