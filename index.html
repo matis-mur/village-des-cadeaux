@@ -51,6 +51,11 @@
   /* Liste */
   .list{background:linear-gradient(#e8f0fa,#d4e1f2);color:var(--ink);padding:56px 16px 72px}
   .list h2{font-family:"Pixelify Sans",sans-serif;font-size:clamp(26px,4vw,40px);text-align:center;color:var(--night)}
+  .free-note{max-width:620px;margin:18px auto 6px;background:var(--paper);color:var(--ink);padding:14px 18px;text-align:center;
+    box-shadow:0 0 0 3px var(--ink),0 0 0 7px var(--gold),0 0 0 10px var(--ink),6px 6px 0 10px rgba(20,33,61,.18)}
+  .free-note p{font-size:19px;line-height:1.25}
+  .free-note p + p{margin-top:6px}
+  .free-note b{font-family:"Pixelify Sans",sans-serif;font-weight:600;font-size:21px}
   .list .sub{text-align:center;color:#4d5f7a;margin:.3em 0 32px}
   .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
   .card.big .nm{font-size:23px}
@@ -184,6 +189,9 @@
     /* liste : lignes compactes */
     .list{padding:30px 14px 50px}
     .list .sub{margin-bottom:18px;font-size:18px}
+    .free-note{margin:16px 8px 10px;padding:12px 14px}
+    .free-note p{font-size:17px}
+    .free-note b{font-size:18px}
     .grid{grid-template-columns:1fr;gap:16px}
           .card{flex-direction:row;align-items:stretch;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px rgba(20,33,61,.18)}
     .card:hover{transform:none}
@@ -271,6 +279,10 @@
 
 <section class="list" id="liste">
   <h2>🎁 Toute la liste</h2>
+  <div class="free-note">
+    <p><b>🎄 Ce n'est qu'une liste d'idées.</b></p>
+    <p>Si vous avez une autre idée en tête, foncez :)</p>
+  </div>
   <p class="sub">Touche un cadeau pour voir le détail et le lien</p>
   <div class="grid" id="grid"></div>
 </section>
@@ -318,10 +330,9 @@ const GIFTS = [
     desc:"Bois de santal et daim, l'adresse de la maison YSL.",
     note:"Prix indicatif (125 ml), à vérifier sur le site YSL.",
     big:true, house:"L'Hôtel Particulier", img:"img/universite.jpg", url:"https://www.yslbeauty.fr/parfums/le-vestiaire-des-parfums/24-rue-de-l-universite/WW-51385YSL.html", icon:"perfumeAmber" },
-  { name:"Sac à main avec ceinture – Marron", shop:"Zara", price:59.95,
-    desc:"Sac à main avec détail de ceinture, fermeture aimantée, trois compartiments intérieurs. 35 × 48 × 18 cm.",
-    note:"Indiqué « peu d'unités » sur Zara au 06/12.",
-    house:"La Maroquinerie", img:"img/sac-zara.jpg", url:"https://www.zara.com/fr/fr/sac-a-main-ceinture-p13360820.html?v1=605310901&v2=2436413", icon:"bag" },
+  { name:"Sac de voyage noir", shop:"ASOS DESIGN", price:49.99,
+    desc:"Sac de voyage au fini mat, deux poignées, bandoulière réglable et amovible, fermeture éclair sur le dessus.",
+    house:"La Maroquinerie", img:"https://images.asos-media.com/products/asos-design-sac-de-voyage-noir/209017778-1-black?$n_640w$&wid=634&fit=constrain", url:"https://www.asos.com/fr/asos-design/asos-design-sac-de-voyage-noir/prd/209017778", icon:"bag" },
   { idea:true, name:"Un appareil photo argentique", shop:"Idée cadeau",
     desc:"Un compact argentique de qualité, au look rétro, pour faire de belles photos sur pellicule.",
     note:"Pas de modèle imposé : à vous de choisir !",
@@ -441,6 +452,7 @@ function addCard(g, i){
    puis agrandie sans lissage. La vraie photo reste dans la fiche. */
 function pixelate(src, cv){
   const im = new Image();
+  if (/^https?:/.test(src)) im.crossOrigin = "anonymous";   // photo hébergée par la boutique
   im.onload = () => {
     // 1) analyse : couleur des bords (= fond) et zone réellement occupée par le produit
     const A = 160, k0 = A / Math.max(im.width, im.height), aw = Math.round(im.width*k0), ah = Math.round(im.height*k0);
@@ -638,7 +650,7 @@ const SPRITES = {
     "...sss...","..sssss..",".sssssss.","SSSSSSSSS",".yYYYYYy.","....S....","....S....","...SSS...","..SSSSS.."]},
   dehum:       { pal:{w:"#f6f7f9",W:"#c9ced6",g:"#56b04a",b:"#3d8fe0",k:"#2a2a2a"}, rows:[
     ".wwwwwww.",".wgggwwW.",".wwwwwwW.",".wwwwwwW.",".wwwbwwW.",".wwbbbwW.",".wwwbwwW.",".WWWWWWW.","..k...k.."]},
-  bag:         { pal:{k:"#3a2214",K:"#7a4a2e",g:"#c9a46a"}, rows:[
+  bag:         { pal:{k:"#1a1a1a",K:"#3a3a3a",g:"#c9d2de"}, rows:[
     "...kkk...","..k...k..","..k...k..",".kkkkkkk.","gkKKKKKkg",".kKKKKKk.","gkKKKKKkg",".kKKKKKk.","..kkkkk.."]},
   airpods:     { pal:{w:"#fbfbfb",W:"#c9ced6",g:"#5ad15a",k:"#9aa1ab"}, rows:[
     ".........","..wwwww..",".wwwwwwW.",".kkkkkkk.",".wwwwwwW.",".wwwgwwW.",".wwwwwwW.","..WWWWW..","........."]},
@@ -682,9 +694,17 @@ function layout(){
   document.body.classList.toggle("portrait", PORTRAIT);
   const nH = Math.min(GIFTS.length, SLOT_PAIRS.length * 2);
   const order = GIFTS.map((g, i) => i).sort((a, b) => (GIFTS[b].big ? 1 : 0) - (GIFTS[a].big ? 1 : 0) || a - b);
-  // rue verticale : chaque maison descend un peu ; les grandes maisons prennent plus de place
-  const pBase = []; order.forEach((i, k) => { const big = GIFTS[i].big, prevBig = k && GIFTS[order[k-1]].big;
-    pBase.push(k === 0 ? P_FIRST + (big ? 10 : 0) : pBase[k-1] + (big || prevBig ? 46 : P_STEP)); });
+  // taille et forme de chaque maison (selon son style ; les grands cadeaux ont des maisons plus grandes)
+  const dims = order.map((i, k) => { const st = HOUSE_STYLES[k % HOUSE_STYLES.length], big = GIFTS[i].big;
+    const w = Math.min(big ? 74 : 64, Math.round((big ? 68 : 54) * st.wm)), hh = Math.round((big ? 34 : 28) * st.hm);
+    return {w, hh, rh: Math.round(w * .42 * st.rm)}; });
+  // rue verticale : en zigzag, chaque maison assez bas pour ne pas cacher celle du dessus (même côté)
+  const pBase = [];
+  dims.forEach((d, k) => { const ext = d.hh + d.rh + 16;
+    let b = k === 0 ? Math.max(P_FIRST, STREET_TOP + 4 + ext) : pBase[k-1] + 30;
+    if (k >= 2) b = Math.max(b, pBase[k-2] + ext + 6);
+    if (k === 1) b = Math.max(b, STREET_TOP + 8 + ext);
+    pBase.push(b); });
   if (PORTRAIT) { W = P_W; H = pBase[Math.min(nH, pBase.length) - 1] + 70; }
   else { H = 216; W = Math.max(360, Math.min(480, Math.round(H * aspect))); }
   [cv, bg, treeLayer, foreLayer].forEach(c => { c.width = W; c.height = H; });
@@ -692,11 +712,12 @@ function layout(){
   houses = order.slice(0, SLOT_PAIRS.length * 2).map((i, k) => {
     const gift = GIFTS[i];
     if (PORTRAIT) { // maisons en zigzag de part et d'autre de la rue
-      const w = gift.big ? 70 : 56, hh = gift.big ? 36 : 30, base = pBase[k], x = k % 2 ? W - 6 - w : 6, rh = Math.round(w*0.42);
+      const {w, hh, rh} = dims[k], base = pBase[k], x = k % 2 ? W - 6 - w : 6;
       return { i, k, x, y:base - hh, w, h:hh, base, rh, top:base - hh - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, big:!!gift.big };
     }
-    const s = SLOT_PAIRS[k >> 1], side = k % 2 ? 1 : -1, sc = gift.big ? 1.2 : 1, w = Math.round(s.w * sc), hh = Math.round(s.h * sc);
-    const x = Math.round(cx + side * s.dx * spread - w/2), rh = Math.round(w*0.42);
+    const st = HOUSE_STYLES[k % HOUSE_STYLES.length], s = SLOT_PAIRS[k >> 1], side = k % 2 ? 1 : -1, sc = gift.big ? 1.2 : 1;
+    const w = Math.round(s.w * sc * Math.min(1.08, Math.max(.9, st.wm))), hh = Math.round(s.h * sc * Math.min(1.25, st.hm));
+    const x = Math.round(cx + side * s.dx * spread - w/2), rh = Math.round(w * .42 * Math.min(1.3, st.rm));
     return { i, k, x, y:s.base - hh, w, h:hh, base:s.base, rh, top:s.base - hh - rh - 3, wall:WALLS[k % WALLS.length], icon:gift.icon, big:!!gift.big };
   });
   drawBackground();
@@ -712,7 +733,7 @@ function layout(){
   if (PORTRAIT) walkers.push({street:true, p:40, dir:1, lane:-5, col:"#8a4fbf"}, {street:true, p:260, dir:-1, lane:5, col:"#c8323c"}, {street:true, p:420, dir:1, lane:-4, col:"#2f6fc0"});
 }
 
-/* Noms et prix sous chaque maison (texte net, touchable) */
+/* Petits panneaux de la rue (début et fin) */
 function buildLabels(){
   let box = document.getElementById("labels");
   if (!box) { box = document.createElement("div"); box.id = "labels"; box.className = "labels"; document.getElementById("sceneWrap").appendChild(box); }
@@ -722,15 +743,8 @@ function buildLabels(){
   hint.style.top = (STREET_TOP + 14) / H * 100 + "%"; hint.textContent = "↓ Descends la rue";
   box.appendChild(hint);
   const end = document.createElement("div"); end.className = "street-hint street-end";
-  end.style.top = (H - 26) / H * 100 + "%"; end.textContent = "🎄 Fin de la rue · Joyeux Noël !";
+  end.style.top = (H - 26) / H * 100 + "%"; end.textContent = "🎄 Ce ne sont que des idées · Joyeux Noël !";
   box.appendChild(end);
-  houses.forEach(h => { const g = GIFTS[h.i], right = h.x > W/2, b = document.createElement("button");
-    b.className = "hlabel" + (right ? " r" : "") + (g.big ? " big" : "");
-    b.style.top = (h.base + 3) / H * 100 + "%";
-    if (right) b.style.right = (W - h.x - h.w) / W * 100 + "%"; else b.style.left = h.x / W * 100 + "%";
-    b.innerHTML = `<b>${houseName(g, h.i)}</b><span>${priceLabel(g)}</span>`;
-    b.onclick = () => { Sound.knock(); hover = h.i; setTimeout(() => { openGift(h.i); hover = -1; }, 280); };
-    box.appendChild(b); });
 }
 
 /* Enseignes : on teste les vrais pixels. L'enseigne pendue n'est gardée que si rien ne passe devant
@@ -882,21 +896,32 @@ function drawTree(cx){
 
 /* Styles de maisons : chaque maison du village a le sien */
 const HOUSE_STYLES = [
-  {name:"chalet",   pat:"planks",  c:"#8a5434", d:"#6e3f25", l:"#a8693f", eave:"#6b3b2a", door:"#5a3220", trim:"#3a2414", extra:"shutters", shut:"#2f7a3f", chim:1},
-  {name:"pierre",   pat:"stone",   c:"#8d939c", d:"#6b7078", l:"#b2b7bf", eave:"#3a3f48", door:"#2f5a8a", trim:"#2a2e36", extra:"round",    chim:-1},
-  {name:"colombage",pat:"timber",  c:"#efe2c4", d:"#5a3220", l:"#fff4dc", eave:"#8a3a2a", door:"#8a3a2a", trim:"#5a3220", extra:"holly",    chim:1},
-  {name:"brique",   pat:"brick",   c:"#a4473a", d:"#7d3128", l:"#c25c4c", eave:"#3a2a2a", door:"#2f7a3f", trim:"#f4efe2", extra:"lantern",  chim:-1},
-  {name:"chalet bleu",pat:"planks",c:"#4a6fa5", d:"#3a5785", l:"#6688bb", eave:"#2a3a5c", door:"#e8b04a", trim:"#f4efe2", extra:"balcony",  chim:1},
-  {name:"rondins",  pat:"logs",    c:"#9a6a40", d:"#6e4527", l:"#c08a58", eave:"#5a3a22", door:"#4a2a18", trim:"#3a2414", extra:"lantern",  chim:-1},
-  {name:"tourelle", pat:"plaster", c:"#e6d2b0", d:"#c4ab84", l:"#f6e8cc", eave:"#5a3a6a", door:"#7a3a5a", trim:"#4a2e3a", extra:"turret",   chim:1},
-  {name:"verte",    pat:"plaster", c:"#5f8a5a", d:"#476c43", l:"#7fae79", eave:"#3a2a20", door:"#c8323c", trim:"#f4efe2", extra:"shutters", shut:"#f4efe2", chim:-1},
-  {name:"ocre",     pat:"plaster", c:"#c98d3e", d:"#a5702c", l:"#e0a85a", eave:"#6b3b2a", door:"#2a4a6a", trim:"#3a2414", extra:"shutters", shut:"#2a4a6a", chim:1},
+  {name:"chalet", wm:1.00, hm:1.00, rm:1.00, floors:1, annex:false,    pat:"planks",  c:"#8a5434", d:"#6e3f25", l:"#a8693f", eave:"#6b3b2a", door:"#5a3220", trim:"#3a2414", extra:"shutters", shut:"#2f7a3f", chim:1},
+  {name:"pierre", wm:1.08, hm:0.85, rm:0.75, floors:1, annex:true,     pat:"stone",   c:"#8d939c", d:"#6b7078", l:"#b2b7bf", eave:"#3a3f48", door:"#2f5a8a", trim:"#2a2e36", extra:"round",    chim:-1},
+  {name:"colombage", wm:0.86, hm:1.45, rm:1.05, floors:2, annex:false, pat:"timber",  c:"#efe2c4", d:"#5a3220", l:"#fff4dc", eave:"#8a3a2a", door:"#8a3a2a", trim:"#5a3220", extra:"holly",    chim:1},
+  {name:"brique", wm:1.10, hm:1.30, rm:0.65, floors:2, annex:false,    pat:"brick",   c:"#a4473a", d:"#7d3128", l:"#c25c4c", eave:"#3a2a2a", door:"#2f7a3f", trim:"#f4efe2", extra:"lantern",  chim:-1},
+  {name:"chalet bleu", wm:0.98, hm:1.00, rm:1.30, floors:1, annex:false, pat:"planks",c:"#4a6fa5", d:"#3a5785", l:"#6688bb", eave:"#2a3a5c", door:"#e8b04a", trim:"#f4efe2", extra:"balcony",  chim:1},
+  {name:"rondins", wm:1.10, hm:0.80, rm:0.90, floors:1, annex:true,    pat:"logs",    c:"#9a6a40", d:"#6e4527", l:"#c08a58", eave:"#5a3a22", door:"#4a2a18", trim:"#3a2414", extra:"lantern",  chim:-1},
+  {name:"tourelle", wm:1.00, hm:1.15, rm:0.95, floors:1, annex:false,  pat:"plaster", c:"#e6d2b0", d:"#c4ab84", l:"#f6e8cc", eave:"#5a3a6a", door:"#7a3a5a", trim:"#4a2e3a", extra:"turret",   chim:1},
+  {name:"verte", wm:0.84, hm:1.10, rm:1.55, floors:1, annex:false,     pat:"plaster", c:"#5f8a5a", d:"#476c43", l:"#7fae79", eave:"#3a2a20", door:"#c8323c", trim:"#f4efe2", extra:"shutters", shut:"#f4efe2", chim:-1},
+  {name:"ocre", wm:1.06, hm:1.35, rm:0.85, floors:2, annex:false,      pat:"plaster", c:"#c98d3e", d:"#a5702c", l:"#e0a85a", eave:"#6b3b2a", door:"#2a4a6a", trim:"#3a2414", extra:"shutters", shut:"#2a4a6a", chim:1},
 ];
 function drawHouse(h, unlit){
   const S = HOUSE_STYLES[(h.k ?? h.i) % HOUSE_STYLES.length];
   const WIN = unlit ? "#26324d" : "#ffcf5a", WIN2 = unlit ? "#34446a" : "#fff0b0";
-  const {x, y, w, base, rh} = h, cx = x + Math.floor(w/2), H0 = h.h;
+  let {x, y, w, base, rh} = h; const H0 = h.h;
   const r = rng(h.k * 97 + 13);
+  // annexe (appentis) côté extérieur : le corps principal se resserre
+  if (S.annex) { const aw = Math.round(w * .34), outerLeft = h.x + h.w/2 < W/2, ah = Math.round(H0 * .62);
+    const ax = outerLeft ? x : x + w - aw, ay = base - ah;
+    px(g, ax, ay, aw, ah, S.d);
+    for (let yy = ay + 2; yy < base; yy += 3) px(g, ax, yy, aw, 1, "rgba(0,0,0,.18)");
+    for (let k = 0; k <= aw + 2; k++) { const xx = outerLeft ? ax - 2 + k : ax + aw + 2 - k, lift = Math.round(k * .28);
+      px(g, xx, ay - 3 - lift, 1, 2, "#f4f8ff"); px(g, xx, ay - 1 - lift, 1, 1, S.eave); px(g, xx, ay - lift, 1, lift + 1, S.d); }
+    const awx = ax + Math.round(aw/2) - 2; px(g, awx - 1, ay + 3, 6, 6, S.trim); px(g, awx, ay + 4, 4, 4, unlit ? "#26324d" : "#ffcf5a");
+    for (let k = -1; k < aw + 1; k++) px(g, ax + k, base - 1, 1, 2, "#f4f8ff");
+    if (outerLeft) x += aw - 2; w -= aw - 2; }
+  const cx = x + Math.floor(w/2);
   // ombre au sol
   for (let k = -3; k < w + 3; k++) if (k % 2 === 0) px(g, x + k, base, 1, 2, "#aebfd6");
   // mur + motif
@@ -952,8 +977,11 @@ function drawHouse(h, unlit){
     px(g, bx, y - 1, bw, 1, "#5a3220"); px(g, bx, y - 5, bw, 1, "#5a3220");
     for (let xx = bx; xx < bx + bw; xx += 2) px(g, xx, y - 4, 1, 3, "#7a4a2e"); px(g, bx, y - 6, bw, 1, "#f4f8ff"); }
   // fenêtres du rez-de-chaussée
-  const ww = Math.max(6, Math.round(w * .18)), wh = Math.max(5, Math.round(H0 * .3)), wy = y + Math.round(H0 * .22);
-  [x + Math.round(w*.12), x + w - Math.round(w*.12) - ww].forEach(wx => {
+  const ww = Math.max(6, Math.round(w * .18));
+  const rows = S.floors === 2 ? [[y + Math.round(H0 * .12), Math.max(5, Math.round(H0 * .22))], [y + Math.round(H0 * .56), Math.max(5, Math.round(H0 * .22))]]
+                              : [[y + Math.round(H0 * .22), Math.max(5, Math.round(H0 * .3))]];
+  if (S.floors === 2) { px(g, x, y + Math.round(H0 * .46), w, 1, S.d); px(g, x, y + Math.round(H0 * .46) + 1, w, 1, "rgba(255,255,255,.12)"); }
+  rows.forEach(([wy, wh], row) => [x + Math.round(w*.12), x + w - Math.round(w*.12) - ww].concat(row === 0 && S.floors === 2 && w > 50 ? [x + Math.round(w/2 - ww/2)] : []).forEach(wx => {
     if (S.extra === "turret" && Math.abs(wx - (h.x + Math.floor(h.w/2) < W/2 ? x + 1 : x + w - 11)) < 10) return;
     if (S.extra === "shutters") { px(g, wx - 3, wy - 1, 2, wh + 2, S.shut); px(g, wx + ww + 1, wy - 1, 2, wh + 2, S.shut);
       for (let k = 0; k < wh + 2; k += 2) { px(g, wx - 3, wy - 1 + k, 2, 1, "rgba(0,0,0,.18)"); px(g, wx + ww + 1, wy - 1 + k, 2, 1, "rgba(0,0,0,.18)"); } }
@@ -961,9 +989,9 @@ function drawHouse(h, unlit){
     px(g, wx, wy, ww, 1, WIN2); px(g, wx + Math.floor(ww/2), wy, 1, wh, "#7a4a1e"); px(g, wx, wy + Math.floor(wh/2), ww, 1, "#7a4a1e");
     px(g, wx - 1, wy + wh + 1, ww + 2, 2, "#f4f8ff");
     if (S.extra === "holly") { for (let k = 0; k < ww + 2; k++) px(g, wx - 1 + k, wy + wh + 1, 1, 1, k % 3 ? "#2f7a3f" : "#c8323c"); }
-    if (!unlit) for (let k = 0; k < ww + 4; k += 2) px(g, wx - 2 + k, base + 2, 1, 1, "#f3dc9a"); });
+    if (!unlit && row === rows.length - 1) for (let k = 0; k < ww + 4; k += 2) px(g, wx - 2 + k, base + 2, 1, 1, "#f3dc9a"); }));
   // porte + couronne
-  const dw = Math.max(6, Math.round(w * .2)), dh = Math.round(H0 * .5);
+  const dw = Math.max(6, Math.round(w * .2)), dh = Math.round(H0 * (S.floors === 2 ? .38 : .5));
   px(g, cx - dw/2 - 1, base - dh - 1, dw + 2, dh + 1, S.trim === "#f4efe2" ? "#2a1a10" : S.trim); px(g, cx - dw/2, base - dh, dw, dh, S.door);
   px(g, cx - dw/2 + 1, base - dh + 1, 1, dh - 2, "rgba(255,255,255,.18)"); px(g, cx + dw/2 - 2, base - Math.round(dh*.45), 1, 1, "#ffd24a");
   const wrx = cx - 1, wry = base - dh + 2;
